@@ -27,7 +27,8 @@ class TestAuthViews:
         assert response.context['form'].errors['email'][0] == INACTIVE_USER_ERROR
 
     @pytest.mark.django_db
-    def test_login_logout(self, user, user_data):
+    def test_login_logout(self, inactive_user, user_data):
+        user = inactive_user
         assert not user.is_active
 
         data = {
@@ -43,9 +44,9 @@ class TestAuthViews:
         user.save()
 
         response = self.client.post(url, data=data)
-        # on successful login, redirect to staff changelogs page
+        # on successful login, redirect to the workspace entry point
         assert response.status_code == status.HTTP_302_FOUND
-        assert response.url == '/staff'
+        assert response.url == reverse('frontend-index')
 
         self.client.force_login(user)
         response = self.client.get('/staff')
@@ -152,13 +153,14 @@ class TestAuthViews:
             'password': new_password
         }
         response = self.client.post(url, data=data)
-        # on successful login, redirect to staff changelogs page
+        # on successful login, redirect to the workspace entry point
         assert response.status_code == status.HTTP_302_FOUND
-        assert response.url == '/staff'
+        assert response.url == reverse('frontend-index')
 
     @pytest.mark.django_db
     def test_user_account_verification(self, company, company_data):
-        assert not company.admin.is_active
+        company.admin.is_active = False
+        company.admin.save(update_fields=['is_active'])
 
         assert PendingUser.objects.count() == 1
         pending_user = PendingUser.objects.get()
@@ -173,6 +175,9 @@ class TestAuthViews:
         response = self.client.get(url)
         assert 'login' in response['Location']
         self.client.assert_response_message(response, USER_VERIFICATION_SUCCESS)
+
+        company.admin.refresh_from_db()
+        assert company.admin.is_active
 
         # After successful verification, the corresponding pending user will be deleted.
         assert PendingUser.objects.count() == 0

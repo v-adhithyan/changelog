@@ -1,6 +1,10 @@
+ifdef STEP_NO
+TEST_SHARD = --test-group-count 4 --test-group=$(STEP_NO) -n 4
+endif
+
+.PHONY: run-tests
 run-tests:
-	pip install -r requirements_dev.txt;
-	pytest --test-group-count 4 --test-group=$(STEP_NO) -n 4
+	python -m pytest $(TEST_SHARD)
 
 dev-up:
 	docker compose -f dev.yml up -d
