@@ -14,12 +14,15 @@ from v1.utils.test_base.serializer_test_base import SerializerTestBase
 class TestLoginSerializer(SerializerTestBase):
     serializer_class = LoginSerializer
 
-    def test_login_serializer(self, company_data, user_data, company, create_user, invalid_password):
+    def test_login_serializer(self, company_data, user_data, company, inactive_user, invalid_password):
         fake = Faker()
         fake_email = fake.email()
         data = list()
 
-        # When user is created for first time, user will be inactive. If user is inactive, login will fail
+        company.admin.is_active = False
+        company.admin.save(update_fields=['is_active'])
+
+        # Inactive users cannot log in.
         data.append(SerializerTestData(data={'email': company_data['email'], 'password': company_data['password']},
                                        is_valid=False))
         data.append(
@@ -31,8 +34,8 @@ class TestLoginSerializer(SerializerTestBase):
         company.admin.is_active = True
         company.admin.save()
 
-        create_user.is_active = True
-        create_user.save()
+        inactive_user.is_active = True
+        inactive_user.save()
 
         data.append(SerializerTestData(data={'email': company_data['email'], 'password': company_data['password']},
                                        is_valid=True))

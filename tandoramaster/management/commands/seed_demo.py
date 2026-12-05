@@ -31,21 +31,40 @@ class Command(BaseCommand):
                 company=company, name=name, defaults={'color': color})
         posts = [
             ('welcome-to-tandora-demo', 'Welcome to the Tandora demo', 'Announcement', True,
-             '<p>This demo workspace shows how a team can share product updates with its customers. Everything here is sample content.</p><h3>Explore the workspace</h3><ul><li>Browse published release notes on our public page.</li><li>Open the staff dashboard to edit posts and manage categories.</li><li>Visit our link hub for quick access to useful pages.</li></ul><p>Subscribe to the RSS feed to follow new announcements.</p>'),
+             '<p>This demo workspace shows how a team can share product updates with its customers. Everything '
+             'here is sample content.</p><h3>Explore the workspace</h3><ul><li>Browse published release notes on '
+             'our public page.</li><li>Open the staff dashboard to edit posts and manage categories.</li><li>Visit '
+             'our link hub for quick access to useful pages.</li></ul><p>Subscribe to the RSS feed to follow new '
+             'announcements.</p>'),
             ('demo-rich-release-notes', 'Bring your release notes to life', 'New', True,
-             '<p>Tell the full story behind every release with rich text, headings, images and links.</p><h3>What you can create</h3><ul><li>Feature announcements with clear examples.</li><li>Step-by-step guides for new workflows.</li><li>Short summaries of improvements and fixes.</li></ul><p>Use the editor in the dashboard to make your next update your own.</p>'),
+             '<p>Tell the full story behind every release with rich text, headings, images and links.</p><h3>What '
+             'you can create</h3><ul><li>Feature announcements with clear examples.</li><li>Step-by-step guides '
+             'for new workflows.</li><li>Short summaries of improvements and fixes.</li></ul><p>Use the editor in '
+             'the dashboard to make your next update your own.</p>'),
             ('demo-categories', 'Find the updates that matter', 'Changes', True,
-             '<p>Our sample updates are grouped into New, Changes and Announcement categories, making it easier to scan the latest news.</p><h3>A clearer release history</h3><p>Each update includes a category badge, publication date and a dedicated page that you can share with your customers.</p>'),
+             '<p>Our sample updates are grouped into New, Changes and Announcement categories, making it easier to '
+             'scan the latest news.</p><h3>A clearer release history</h3><p>Each update includes a category badge, '
+             'publication date and a dedicated page that you can share with your customers.</p>'),
             ('demo-public-page', 'A public home for product updates', 'New', True,
-             '<p>Customers can read published updates without creating an account or signing in.</p><ul><li>A clean overview of your recent releases.</li><li>Shareable pages for each announcement.</li><li>An RSS feed for readers who want to stay informed.</li></ul><p>Drafts remain inside the staff dashboard until you publish them.</p>'),
+             '<p>Customers can read published updates without creating an account or signing in.</p><ul><li>A '
+             'clean overview of your recent releases.</li><li>Shareable pages for each announcement.</li><li>An '
+             'RSS feed for readers who want to stay informed.</li></ul><p>Drafts remain inside the staff dashboard '
+             'until you publish them.</p>'),
             ('demo-link-hub', 'All your useful links in one place', 'New', True,
-             '<p>The company link hub brings your product updates, documentation and project resources together.</p><h3>Try it out</h3><p>Open the company public page to see a set of sample links. You can change their titles and destinations from Manage Links.</p>'),
+             '<p>The company link hub brings your product updates, documentation and project resources '
+             'together.</p><h3>Try it out</h3><p>Open the company public page to see a set of sample links. You '
+             'can change their titles and destinations from Manage Links.</p>'),
             ('demo-small-improvements', 'Small improvements, smoother days', 'Changes', True,
-             '<p>This sample maintenance update demonstrates a short, practical release note.</p><ul><li>Clearer labels throughout the workspace.</li><li>More readable category badges.</li><li>A simpler path from an announcement to its full details.</li></ul><p>Thanks for exploring the demo!</p>'),
+             '<p>This sample maintenance update demonstrates a short, practical release note.</p><ul><li>Clearer '
+             'labels throughout the workspace.</li><li>More readable category badges.</li><li>A simpler path from '
+             'an announcement to its full details.</li></ul><p>Thanks for exploring the demo!</p>'),
             ('demo-draft-next-release', 'Draft: next release announcement', 'Announcement', False,
-             '<p>This is a sample draft. Replace this introduction with the story behind your next release.</p><h3>Before publishing</h3><ul><li>Add the final feature details.</li><li>Include helpful screenshots or links.</li><li>Check the category and preview the content.</li></ul>'),
+             '<p>This is a sample draft. Replace this introduction with the story behind your next '
+             'release.</p><h3>Before publishing</h3><ul><li>Add the final feature details.</li><li>Include helpful '
+             'screenshots or links.</li><li>Check the category and preview the content.</li></ul>'),
             ('demo-draft-feedback', 'Draft: share your feedback', 'Changes', False,
-             '<p>Use this sample draft as a starting point for a customer feedback announcement. Add your real feedback destination before publishing.</p>'),
+             '<p>Use this sample draft as a starting point for a customer feedback announcement. Add your real '
+             'feedback destination before publishing.</p>'),
         ]
         for index, (slug, title, category, published, content) in enumerate(posts):
             post, created = Changelog.objects.get_or_create(
