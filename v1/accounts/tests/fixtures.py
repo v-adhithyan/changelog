@@ -1,4 +1,3 @@
-from datetime import datetime
 import json
 import random
 import uuid
@@ -20,7 +19,7 @@ def company_data():
     return {
         'email': 'test@test.com',
         'password': 'Test123.',
-        'company_name': f'Test {round(datetime.now().timestamp())}',
+        'company_name': 'TestCompany',
         'website': 'http://www.test.com',
         'name': 'Test Admin'
     }
@@ -29,10 +28,8 @@ def company_data():
 @pytest.fixture
 def company(company_data):
     serializer = CompanySerializer(data=company_data)
-    if serializer.is_valid():
-        return serializer.save()
-
-    return None
+    assert serializer.is_valid(), serializer.errors
+    return serializer.save()
 
 
 @pytest.fixture
@@ -53,10 +50,8 @@ def user_data(company):
 @pytest.fixture
 def create_user(user_data):
     serializer = UserSerializer(data=user_data)
-    if serializer.is_valid():
-        return serializer.save()
-
-    return None
+    assert serializer.is_valid(), serializer.errors
+    return serializer.save()
 
 
 @pytest.fixture
@@ -74,10 +69,13 @@ def active_admin(admin):
 
 @pytest.fixture
 def active_user(user):
-    assert not user.is_active
-    user.is_active = True
-    user.save()
-    user.refresh_from_db()
+    return user
+
+
+@pytest.fixture
+def inactive_user(user):
+    user.is_active = False
+    user.save(update_fields=['is_active'])
     return user
 
 
@@ -108,7 +106,7 @@ def valid_company_data(valid_password):
             'email': fake.email(),
             'name': fake.name(),
             'password': valid_password,
-            'company_name': fake.name(),
+            'company_name': f'TestCompany{i}',
             'website': fake.url()
         })
     return data

@@ -1,4 +1,3 @@
-from django.contrib import messages
 from django.urls import reverse
 
 from frontend.constants import LINK_CREATED_SUCCESSFULLY, LINK_DOES_NOT_EXIST, LINK_DELETED_SUCCESSFULLY
@@ -16,8 +15,6 @@ class LinksList(TandoraListViewMixin):
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
         context['title'] = 'Manage Links'
-
-
         return context
 
     def get_queryset(self):

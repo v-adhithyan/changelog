@@ -90,7 +90,8 @@ class TestManageUsers(FrontEndTestBase):
         assert active_user.name == new_name
 
     @pytest.mark.django_db
-    def test_activate_user(self, active_admin, user):
+    def test_activate_user(self, active_admin, inactive_user):
+        user = inactive_user
         assert not user.is_active
         url = reverse('frontend-activate-user', args=(user.id,))
 
