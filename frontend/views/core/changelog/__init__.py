@@ -59,7 +59,7 @@ def delete_changelog(request, id):
 def manage_pinned_changelog(request):
     pinned_changelog_model = apps.get_model('v1', 'PinnedChangelog')
     pinned_changelog, _ = pinned_changelog_model.objects.get_or_create(company=request.user.company)
-    title = 'Managed Pinned Changelog'
+    title = 'Manage Pinned Update'
     initial = {
         'request': request
     }

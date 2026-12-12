@@ -1,0 +1,861 @@
+/* Tandora staff workspace: clear, compact SaaS interface. */
+:root{--t-ink:#172033;--t-muted:#687386;--t-blue:#315bd6;--t-blue-dark:#2449bb;--t-line:#e4e8ef;--t-surface:#fff;--t-canvas:#f7f8fa;--t-radius:10px;--t-sidebar:248px}
+body.tandora-ui{min-height:100vh;margin:0;background:var(--t-canvas);color:var(--t-ink);font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.tandora-ui *{box-sizing:border-box}.tandora-ui a{color:var(--t-blue);text-decoration:none}.tandora-ui a:hover{color:var(--t-blue-dark)}.tandora-ui a:focus-visible,.tandora-ui button:focus-visible,.tandora-ui input:focus-visible,.tandora-ui select:focus-visible,.tandora-ui textarea:focus-visible{outline:3px solid var(--ui-focus);outline-offset:2px}.skip-link{position:fixed;left:16px;top:-100px;z-index:2000;background:white;padding:12px 20px;border:1px solid var(--t-line);border-radius:8px}.skip-link:focus{top:12px}
+.workspace-nav{position:fixed;inset:0 auto 0 0;width:var(--t-sidebar);z-index:1050;background:#fff;border-right:1px solid var(--t-line);padding:22px 16px 16px;display:flex;flex-direction:column}.workspace-brand{display:flex;gap:10px;align-items:center;color:var(--t-ink)!important}.workspace-brand img{width:36px;height:40px;object-fit:contain}.workspace-brand>span{font-size:18px;font-weight:700;letter-spacing:-.4px}.workspace-brand small{display:block;font-size:10px;font-weight:400;color:var(--t-muted);margin-top:1px}.workspace-nav .workspace-brand{padding:0 9px 26px}.workspace-nav-content{overflow:auto;display:flex;flex-direction:column;flex:1}.nav-label{font-size:10px;font-weight:650;color:#8992a1;letter-spacing:.08em;padding:14px 12px 6px;margin:0}.workspace-nav .nav-group-links > a{display:flex;align-items:center;gap:11px;padding:9px 12px;margin:2px 0;border-radius:7px;font-size:13px;font-weight:500;color:#596579;min-height:38px;transition:background .15s,color .15s}.nav-icon{width:18px;font-family:system-ui;font-size:17px;text-align:center;line-height:1;color:#7c8799}.workspace-nav .nav-group-links > a:hover{background:#f4f6fa;color:var(--t-ink)}.workspace-nav .nav-group-links > a.active{background:#eef2ff;color:#284ec5;font-weight:600}.workspace-nav .nav-group-links > a.active .nav-icon{color:#315bd6}.workspace-nav-bottom{margin-top:auto;border-top:1px solid var(--t-line);padding-top:12px;font-size:12px;display:grid;gap:6px}.workspace-nav-bottom>a{padding:7px 12px;display:flex;justify-content:space-between}.workspace-nav-bottom .signout{color:#6b7280}.mobile-nav-toggle{display:none}
+.workspace-topbar{margin-left:var(--t-sidebar);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#fff;border-bottom:1px solid var(--t-line)}.workspace-context{display:flex;align-items:center;gap:9px;font-size:13px;color:#515d70;font-weight:500}.workspace-context i{width:7px;height:7px;background:#2aa879;border-radius:50%}.workspace-avatar{width:34px;height:34px;border:1px solid #dce2eb;border-radius:50%;display:grid;place-items:center;background:#f1f4f9;color:#33415c;font-weight:600}.tandora-ui:has(.workspace-nav)>.main-wrapper>.section-wrapper,.tandora-ui:has(.workspace-nav)>.section-wrapper{margin-left:var(--t-sidebar)}.main-wrapper:has(>.workspace-nav)>.section-wrapper{margin-left:var(--t-sidebar)}.tandora-ui:has(.workspace-nav) .section-footer{margin-left:var(--t-sidebar)}
+.tandora-ui .section-wrapper{padding:34px 32px 56px;margin-top:0;min-height:calc(100vh - 132px)}.tandora-ui .section-wrapper>.container{max-width:1240px;width:100%;padding:0}.tandora-ui .row.align-center{align-items:flex-start}.tandora-ui .title{margin:0 0 24px;position:relative}.tandora-ui .title:after{display:none!important}.tandora-ui .title h2,.tandora-ui .title h3{font-family:inherit;font-size:30px;font-weight:650;line-height:1.25;color:var(--t-ink);letter-spacing:-.8px;margin:0 0 12px}.tandora-ui .title h2 span{color:var(--t-blue)}.tandora-ui .title p{font-size:13px;line-height:1.7;color:var(--t-muted);margin-top:10px}.eyebrow,.tandora-ui .title p.eyebrow{font-size:10px;font-weight:650;letter-spacing:.09em;color:#7a8596;margin:0 0 10px}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 auto 24px}.page-heading h1{font-size:27px;font-weight:650;letter-spacing:-.7px;color:var(--t-ink);margin:0 0 6px}.page-heading p:not(.eyebrow){font-size:13px;color:var(--t-muted);margin:0}.primary-button{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:10px 16px;min-height:38px;border-radius:7px;background:var(--t-blue);color:white!important;border:1px solid var(--t-blue);font-size:13px;font-weight:550;white-space:nowrap;transition:background .15s}.primary-button:hover{background:var(--t-blue-dark);color:#fff}.overview-strip{display:flex;align-items:center;gap:36px;background:#fff;border:1px solid var(--t-line);border-radius:var(--t-radius);padding:17px 20px;margin-bottom:22px;box-shadow:0 1px 2px #17203308}.overview-strip>div{display:grid;gap:2px}.overview-strip span{font-size:18px;font-weight:650;letter-spacing:-.3px}.overview-strip small{font-size:11px;color:var(--t-muted)}.overview-strip>a{margin-left:auto;font-size:12px;font-weight:550}
+.tandora-ui .listing-page .listing{border:1px solid var(--t-line);border-radius:var(--t-radius);padding:20px;background:#fff;box-shadow:0 1px 2px #17203308;height:calc(100% - 20px);margin-bottom:20px;overflow:hidden;transition:border-color .15s,box-shadow .15s}.tandora-ui .listing-page .listing:hover{border-color:#ccd5e3;box-shadow:0 4px 12px #1720330c}.tandora-ui .listing .listing-text h3{font-family:inherit;font-size:16px;line-height:1.45;font-weight:620;color:var(--t-ink);margin:0 0 9px;overflow-wrap:anywhere}.tandora-ui .listing .listing-text h3>span{display:inline-flex;font-size:10px;border-radius:5px;padding:4px 8px;line-height:1.3;font-weight:550;width:auto;height:auto}.tandora-ui .listing .listing-text h4{font-size:11px;font-weight:400;color:var(--t-muted);margin:10px 0}.tandora-ui .listing .listing-text p{font-size:12px;line-height:1.65;color:#596579;overflow-wrap:anywhere;margin-bottom:14px}.tandora-ui .listing-button{margin:15px 0 0;padding-top:13px;border-top:1px solid #edf0f4}.tandora-ui .listing-button ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0}.tandora-ui .listing-button li{margin:0;padding:0}.tandora-ui .listing-button button{border:1px solid #e0e5ed;background:#fff;border-radius:6px;padding:7px 10px;display:flex;align-items:center;gap:6px;font:500 11px inherit;color:#48566b;cursor:pointer;min-height:32px}.tandora-ui .listing-button button:hover{background:#f7f8fa;border-color:#cbd3df}.tandora-ui .listing-button img{width:14px;height:14px;margin:0}.tandora-ui .listing-button li:last-child button:has(img[src*="delete"]){color:#a33d50}.update-cover{width:calc(100% + 40px);max-width:none;height:145px;object-fit:cover;margin:-20px -20px 18px;border-bottom:1px solid #edf0f4}.update-status{font-size:10px;color:#906c24;display:inline-flex;align-items:center;gap:6px;margin-bottom:9px;text-transform:uppercase;letter-spacing:.04em}.update-status:before{content:'';height:6px;width:6px;border-radius:50%;background:#d0a643}.update-status.is-published{color:#247550}.update-status.is-published:before{background:#2aa879}.empty-panel{padding:52px 28px;text-align:center;background:#fff;border-radius:var(--t-radius);border:1px solid var(--t-line)}.empty-panel h2{font-size:22px}.empty-panel p{color:var(--t-muted)}
+.tandora-ui .signin-form{background:#fff;border:1px solid var(--t-line);border-radius:var(--t-radius);box-shadow:0 1px 2px #17203308;padding:28px;margin:0!important}.tandora-ui .signin-form .account-content{padding:0}.tandora-ui .form-group{margin-bottom:18px}.tandora-ui form label{font-size:12px;font-weight:550;color:#354156;margin-bottom:6px;display:inline-block}.tandora-ui form .asteriskField{color:#8b99ab;margin-left:3px}.tandora-ui input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=color]),.tandora-ui textarea,.tandora-ui select{background:#fff!important;color:var(--t-ink)!important;border:1px solid #d6dce6!important;border-radius:6px!important;font-family:inherit!important;font-size:13px!important;line-height:1.5!important;padding:10px 12px!important;max-width:100%;width:100%;height:auto;min-height:40px;transition:border-color .15s,box-shadow .15s}.tandora-ui textarea{min-height:120px}.tandora-ui input:focus,.tandora-ui select:focus,.tandora-ui textarea:focus{outline:none!important;border-color:#7896ed!important;box-shadow:0 0 0 3px #315bd61a!important}.tandora-ui input[type=checkbox],.tandora-ui input[type=radio]{accent-color:var(--t-blue);width:16px;height:16px;position:static;vertical-align:middle;margin:0 7px 0 0;opacity:1;appearance:auto}.tandora-ui .custom-control-label:before,.tandora-ui .custom-control-label:after{display:none}.tandora-ui .custom-control{padding-left:0;display:flex;align-items:center;gap:4px}.tandora-ui .custom-control label{margin:0}.tandora-ui .helptext,.tandora-ui .text-muted,.tandora-ui small.form-text{font-size:11px!important;color:var(--t-muted)!important;line-height:1.55}.tandora-ui input[type=file]{font-size:11px!important;padding:8px!important}.tandora-ui input::file-selector-button{border:0;border-radius:4px;background:#edf1f7;padding:5px 9px;margin-right:9px;color:#36445c}.tandora-ui form .theme-button{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:6px}.tandora-ui .theme-button .submit-btn,.tandora-ui button.submit-btn{width:auto;min-height:40px;border:1px solid var(--t-blue);border-radius:6px;background:var(--t-blue);font-family:inherit;font-size:13px;font-weight:550;color:#fff;padding:9px 16px;line-height:1.5;cursor:pointer;margin:0}.tandora-ui .theme-button .submit-btn:hover{background:var(--t-blue-dark)}.tandora-ui .theme-button .reset-btn{background:#fff;border-color:#d6dce6;color:#4d596c}.tandora-ui .form-intro{padding-right:32px;position:sticky;top:25px}.tandora-ui:has(.workspace-nav) .signin-page>.container>.row>.col-lg-6:first-child{flex:0 0 34%;max-width:34%}.tandora-ui:has(.workspace-nav) .signin-page>.container>.row>.col-lg-6:last-child{flex:0 0 66%;max-width:66%}.tandora-ui .profile-image{margin:20px 0}.tandora-ui .profile-image img{width:100%;max-width:320px!important;mix-blend-mode:multiply;border-radius:8px}.tandora-ui .form-intro .profile-image img{max-width:220px!important}.tandora-ui .signin-page .title h2{font-size:30px}.tandora-ui .invalid-feedback{font-size:11px;color:#ae3e5c}.tandora-ui .is-invalid{border-color:#c85872!important}.tandora-ui .table{background:#fff;border:1px solid var(--t-line);border-radius:8px;overflow:hidden;font-size:12px}.tandora-ui .table td{padding:13px;border-color:#edf0f4}.tandora-ui .table-striped tbody tr:nth-of-type(odd){background:#f8f9fb}
+.auth-nav{position:relative!important;background:#fff!important;box-shadow:none!important;border-bottom:1px solid var(--t-line);margin:auto;padding:16px max(24px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;height:auto!important}.auth-nav nav{display:flex;gap:20px;align-items:center;font-size:13px}.auth-signup{border:1px solid #d9dfe9;border-radius:6px;padding:8px 13px;background:#fff}.tandora-ui:not(:has(.workspace-nav)) .section-wrapper{padding-top:34px;max-width:1180px;margin:auto}.tandora-ui:not(:has(.workspace-nav)) .signin-page .title h2{font-size:clamp(36px,4vw,52px);letter-spacing:-1.5px;line-height:1.15}.tandora-ui:not(:has(.workspace-nav)) .signin-page .title p:not(.eyebrow){font-size:14px}.tandora-ui:not(:has(.workspace-nav)) .signin-page .row{align-items:center}.tandora-ui:not(:has(.workspace-nav)) .signin-form{padding:32px}.form-heading{margin-bottom:24px}.form-heading h1{font-size:25px;font-weight:650;letter-spacing:-.5px;margin:8px 0}.form-heading p{color:var(--t-muted);font-size:12px}.form-kicker{font-size:10px;letter-spacing:.07em;color:#7d8797;font-weight:600}.tandora-ui #login_form .theme-button{display:block}.tandora-ui #login_form .submit-btn{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:10px}.tandora-ui .remember{display:flex;justify-content:flex-end;margin:0 0 10px}.tandora-ui .forgot-pass{font-size:11px;font-weight:550}.auth-form-footer{text-align:center;font-size:11px;color:var(--t-muted);margin:20px 0 0}.tandora-ui .section-footer{background:transparent;border:none;padding:14px 24px}.tandora-ui footer .copyright-footer{padding:0}.tandora-ui footer .copyright-footer p{font-size:10px;color:#8992a1;text-align:center;line-height:1.6}.workspace-messages{margin:16px 32px 0 calc(var(--t-sidebar) + 32px)}.tandora-ui .alert{border:1px solid #dce3ee;border-radius:7px;font-size:12px;background:#fff;color:#49566a;margin:10px 0;padding:12px 15px}.tandora-ui .alert-success{background:#eff9f3;border-color:#b9e2c8;color:#21633d}.tandora-ui .alert-error,.tandora-ui .alert-danger{background:#fff2f3;border-color:#f1c2c8;color:#942d40}.tandora-ui .alert-warning{background:#fff8e9;border-color:#ecd99f;color:#765714}.tandora-ui .alert-info,.tandora-ui .alert-debug{background:#f0f5ff;border-color:#c7d7f7;color:#28518f}.tandora-ui .alert a{color:inherit;text-decoration:underline;text-underline-offset:2px}.tandora-ui .alert .close{color:inherit;opacity:.75}.tandora-ui .alert .close{font-size:18px}.tandora-ui #djDebug{display:none!important}.password-control{position:relative}.password-control input{padding-right:64px!important}.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#53627a;font-size:10px;padding:7px!important;border-radius:5px;cursor:pointer;min-height:30px}.update-preview{background:#fff;border:1px solid var(--t-line);border-radius:var(--t-radius);overflow:hidden;max-width:900px}.preview-cover{width:100%;max-height:340px;object-fit:contain;background:#f8f9fb}.preview-content{padding:32px;line-height:1.85;color:#465166}.preview-content h3{font-size:20px;color:var(--t-ink);margin:22px 0 12px}.preview-content img{max-width:100%;height:auto}.preview-content p{font-size:14px}.workspace-pagination{display:flex;justify-content:center;align-items:center;gap:16px;margin:22px 0;font-size:12px;color:var(--t-muted)}.workspace-pagination a{border:1px solid var(--t-line);border-radius:6px;padding:8px 13px;background:#fff}.integration-monogram{height:42px;width:42px;border-radius:8px;display:grid;place-items:center;background:#eff3ff;border:1px solid #e1e8ff;color:#315bd6;font-size:21px;font-weight:600;margin-bottom:14px}.tandora-ui .listing-page .listing .listing-text{text-align:left}.tandora-ui .listing-button ul{justify-content:flex-start}.tandora-ui .listing-page .listing .listing-text h3{font-weight:600}.tandora-ui .signin-page>.container>center>h3{padding:20px;background:#fff;border:1px solid var(--t-line);border-radius:8px;font-size:16px}.tandora-ui .section-footer .row{margin:0}.tandora-ui .main-wrapper{padding-top:0;margin-top:0}.tandora-ui .dropdown_box select{display:block!important;opacity:1!important;visibility:visible!important;position:static!important;appearance:auto!important}.tandora-ui .dropdown_box>.dropdown{display:none!important}.tandora-ui .main-wrapper .signin-page .title h2,.tandora-ui .main-wrapper .signin-page .title h3{font-size:30px!important;line-height:1.25!important;font-weight:620!important;letter-spacing:-.7px;margin:0 0 14px!important}.tandora-ui .main-wrapper .signin-page .title h2 span{font-size:inherit!important;line-height:inherit!important;font-weight:inherit!important}.tandora-ui .main-wrapper .signin-page .title p{font-size:13px!important;line-height:1.75!important;color:var(--t-muted)!important;margin:10px 0 0!important}.tandora-ui .main-wrapper .signin-page .title p.eyebrow{font-size:10px!important;line-height:1.5!important;letter-spacing:.09em;margin:0 0 12px!important}.tandora-ui:not(:has(.workspace-nav)) .main-wrapper .signin-page .title h2{font-size:clamp(36px,4vw,52px)!important;line-height:1.15!important;letter-spacing:-1.5px}.tandora-ui .tox button{background:transparent!important;border-radius:4px!important;box-shadow:none!important;color:#344464!important;border:none!important;padding:0 6px!important;font-family:system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}.tandora-ui .tox button:hover{background:#edf1f7!important}.tandora-ui .tox .tox-mbtn{height:30px!important;font-size:12px!important}.tandora-ui .tox .tox-tbtn{height:30px!important}.tandora-ui .tox .tox-statusbar button{height:auto!important;min-height:0!important;font-size:10px!important;padding:0!important}.tandora-ui .main-wrapper .signin-form .account-content .form .theme-button{margin:18px 0 0!important;padding-top:0}.tandora-ui .main-wrapper .signin-form .account-content .form .remember{margin:0!important;padding:0!important}.tandora-ui .forgot-pass,.tandora-ui .submit-btn{text-transform:none!important}.tandora-ui .signin-form input[type=checkbox],.tandora-ui .signin-form input[type=radio]{display:inline-block!important;opacity:1!important;visibility:visible!important;flex:0 0 auto;position:static!important}.tandora-ui .signin-form input[type=checkbox]+label:before,.tandora-ui .signin-form input[type=checkbox]+label:after{display:none!important}.tandora-ui .signin-form input[type=checkbox]+label{float:none;display:inline-block;margin:0;padding:0;vertical-align:middle}.tandora-ui .signin-form .form-check{padding-left:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+@media(min-width:1400px){.tandora-ui .signin-form{padding:34px}.tandora-ui .listing-page .grid-container>.row>.col-lg-6{flex:0 0 33.333%;max-width:33.333%}}
+@media(max-width:1100px){:root{--t-sidebar:220px}.workspace-nav{padding:19px 12px}.tandora-ui .section-wrapper{padding:28px 22px 44px}.page-heading{align-items:flex-start}.page-heading h1{font-size:25px}.tandora-ui .signin-form{padding:22px}.tandora-ui:has(.workspace-nav) .signin-page>.container>.row>.col-lg-6:first-child,.tandora-ui:has(.workspace-nav) .signin-page>.container>.row>.col-lg-6:last-child{flex:0 0 100%;max-width:100%}.tandora-ui .form-intro{position:static;padding-right:15px}.tandora-ui:has(.workspace-nav) .profile-image{display:none}.tandora-ui:has(.workspace-nav) .title h2 br{display:none}.tandora-ui:has(.workspace-nav) .title h2 span:before{content:' '}.overview-strip{gap:22px;padding:16px}.overview-strip span{font-size:16px}}
+@media(max-width:767px){.workspace-nav{position:sticky;top:0;inset:auto;width:auto;margin:0;padding:10px 15px;border:0;border-bottom:1px solid var(--t-line);display:flex;flex-direction:row;align-items:center;flex-wrap:wrap}.workspace-nav .workspace-brand{padding:0}.workspace-nav .workspace-brand img{width:32px;height:36px}.workspace-brand small{font-size:8px}.workspace-nav .workspace-brand>span{font-size:18px}.mobile-nav-toggle{display:flex;align-items:center;gap:10px;margin-left:auto;background:#fff;border:1px solid #dce2eb;border-radius:6px;padding:7px 10px;font-size:12px;color:#39475d;cursor:pointer}.workspace-nav-content{display:none;flex:0 0 100%;max-height:65vh;padding:10px 0}.workspace-nav.is-open .workspace-nav-content{display:flex}.workspace-nav .nav-group-links{display:grid;grid-template-columns:1fr 1fr;gap:2px 7px}.workspace-nav .nav-label{grid-column:1/-1}.workspace-nav-bottom{margin-top:10px}.workspace-topbar{margin:0;height:52px;padding:0 18px}.tandora-ui:has(.workspace-nav)>.main-wrapper>.section-wrapper,.tandora-ui:has(.workspace-nav)>.section-wrapper,.main-wrapper:has(>.workspace-nav)>.section-wrapper,.tandora-ui:has(.workspace-nav) .section-footer{margin-left:0}.tandora-ui .section-wrapper{padding:22px 16px 36px}.tandora-ui .section-wrapper>.container{padding:0}.page-heading{display:block}.page-heading .primary-button{margin-top:16px}.page-heading h1{font-size:25px}.overview-strip{gap:16px;flex-wrap:wrap;border-radius:8px}.overview-strip>a{margin-left:0;flex:0 0 100%}.tandora-ui .title h2,.tandora-ui .title h3{font-size:27px}.tandora-ui .listing-page .listing{padding:18px;border-radius:8px}.update-cover{width:calc(100% + 36px);margin:-18px -18px 18px;height:170px}.tandora-ui .signin-form{padding:22px 18px;border-radius:8px}.workspace-messages{margin:10px 16px}.auth-nav{padding:14px 18px}.auth-nav nav{gap:12px;font-size:12px}.auth-nav .workspace-brand small{display:none}.auth-nav .workspace-brand img{height:38px;width:34px}.auth-signup{padding:7px 10px}.tandora-ui:not(:has(.workspace-nav)) .signin-page .title h2{font-size:38px}.tandora-ui:not(:has(.workspace-nav)) .section-wrapper{padding:22px 18px}.tandora-ui:not(:has(.workspace-nav)) .profile-image{display:none}.tandora-ui:not(:has(.workspace-nav)) .signin-form{padding:24px 20px}.tandora-ui .table{display:block;overflow-x:auto}.tandora-ui .main-wrapper .signin-page .title h2{font-size:27px!important}.tandora-ui:not(:has(.workspace-nav)) .main-wrapper .signin-page .title h2{font-size:37px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body.tandora-ui{font-family:"Zoho Puvi",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.6}
+.tandora-ui .workspace-nav .nav-group-links > a{font-size:14px;min-height:40px}
+.tandora-ui .nav-label{font-size:11px}
+.workspace-context{font-size:14px}
+.tandora-ui .page-heading p:not(.eyebrow),.tandora-ui .title p{font-size:14px}
+.tandora-ui .eyebrow,.tandora-ui .title p.eyebrow{font-size:11px}
+.tandora-ui .listing .listing-text h3{font-size:17px}
+.tandora-ui .listing .listing-text h4{font-size:12px}
+.tandora-ui .listing .listing-text p{font-size:13px}
+.tandora-ui .listing-button button{font-size:12px}
+.tandora-ui form label{font-size:13px}
+.tandora-ui input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=color]),.tandora-ui textarea,.tandora-ui select{font-size:14px!important}
+.tandora-ui .helptext,.tandora-ui .text-muted,.tandora-ui small.form-text{font-size:12px!important}
+.tandora-ui .primary-button,.tandora-ui .theme-button .submit-btn,.tandora-ui button.submit-btn{font-size:14px}
+
+/* Changelog workspace surfaces */
+:root {
+    --t-radius: 16px;
+}
+
+.tandora-ui .workspace-nav .nav-group-links > a {
+    border-radius: 10px;
+}
+
+.tandora-ui .workspace-topbar {
+    height: 60px;
+}
+
+.tandora-ui .page-heading h1 {
+    font-size: clamp(28px, 3.25vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    overflow-wrap: anywhere;
+}
+
+.tandora-ui .primary-button,
+.tandora-ui .theme-button .submit-btn {
+    min-height: 44px;
+    border-radius: 10px;
+}
+
+.tandora-ui .signin-form,
+.tandora-ui .update-preview {
+    box-shadow: none;
+}
+
+.updates-heading {
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid var(--t-line);
+    border-radius: var(--t-radius);
+    background: linear-gradient(110deg, var(--t-surface), var(--t-canvas));
+}
+
+.updates-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--t-muted);
+}
+
+.updates-toolbar a {
+    font-weight: 600;
+}
+
+.tandora-ui .listing-page .update-card {
+    display: flex;
+    box-shadow: none;
+}
+
+.update-card .listing-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.update-card h2 {
+    margin: 0 0 10px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+.tandora-ui .update-card h2 a {
+    color: var(--t-ink);
+}
+
+.tandora-ui .update-card h2 a:hover {
+    color: var(--t-blue);
+    text-decoration: underline;
+}
+
+.update-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+    color: var(--t-muted);
+    font-size: 12px;
+}
+
+.update-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--t-line);
+    border-radius: 999px;
+    padding: 2px 9px;
+    color: var(--t-ink);
+}
+
+.update-category > span {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+}
+
+.update-card .update-status {
+    padding: 4px 9px;
+    border: 1px solid var(--t-line);
+    border-radius: 999px;
+    font-size: 11px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.tandora-ui .update-card .listing-button {
+    align-self: stretch;
+    margin-top: auto;
+}
+
+.tandora-ui .update-card .listing-button button {
+    min-height: 36px;
+    border-radius: 8px;
+}
+
+@media (max-width: 767px) {
+    .tandora-ui .workspace-topbar {
+        height: 52px;
+    }
+}
+
+/* Staff application shell and editing surfaces */
+body.tandora-ui {
+    background: var(--t-surface);
+}
+
+.tandora-ui .workspace-nav {
+    padding-top: 16px;
+}
+
+.tandora-ui .workspace-nav .workspace-brand {
+    padding-bottom: 18px;
+}
+
+.tandora-ui .workspace-brand img {
+    width: 30px;
+    height: 34px;
+}
+
+.tandora-ui .workspace-topbar {
+    height: 54px;
+}
+
+.tandora-ui:has(.workspace-nav) .section-wrapper {
+    background: var(--t-canvas);
+}
+
+.tandora-ui .workspace-nav .nav-group-links > a {
+    min-height: 36px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.tandora-ui .primary-button,
+.tandora-ui .theme-button .submit-btn,
+.tandora-ui .editor-actions .submit-btn {
+    border-radius: 999px;
+    min-height: 38px;
+}
+
+.editor-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 0 0 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--t-line);
+}
+
+.editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tandora-ui .editor-actions .reset-btn {
+    background: var(--t-surface);
+    border-color: var(--t-line);
+    color: var(--t-ink);
+}
+
+.editor-notice {
+    margin-bottom: 20px;
+}
+
+.tandora-ui .staff-editor .signin-form,
+.tandora-ui .auth-page .signin-form {
+    border-radius: 12px;
+}
+
+.staff-editor #extra_actions:not(:empty) {
+    margin-top: 18px;
+}
+
+.tandora-ui:not(:has(.workspace-nav)) .auth-page {
+    display: flex;
+    align-items: flex-start;
+    padding-block: clamp(34px, 9vh, 96px) 48px;
+    max-width: none;
+    background: var(--t-canvas);
+}
+
+.tandora-ui .auth-page > .container {
+    max-width: 460px;
+}
+
+.tandora-ui .auth-page .form-heading h1 {
+    font-size: clamp(25px, 4vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.tandora-ui .auth-page .submit-btn {
+    width: 100%;
+}
+
+.tandora-ui #login_form .submit-btn {
+    position: relative;
+    justify-content: center;
+}
+
+.tandora-ui #login_form .submit-btn span {
+    position: absolute;
+    right: 16px;
+}
+
+@media (max-width: 575px) {
+    .tandora-ui .updates-page .update-card {
+        padding: 18px 14px;
+        gap: 10px;
+    }
+
+    .tandora-ui .auth-page .signin-form {
+        padding: 24px 20px;
+    }
+}
+
+/* Staff navigation, release index, and document canvas. */
+.tandora-ui .workspace-nav .nav-group-links > a {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.workspace-nav .nav-icon {
+    display: none;
+}
+
+.workspace-nav .workspace-brand > span {
+    overflow-wrap: anywhere;
+    font-size: 16px;
+}
+
+.tandora-ui .workspace-nav .nav-group-links > a.active {
+    font-weight: 600;
+}
+
+.tandora-ui .workspace-topbar {
+    gap: 16px;
+    height: auto;
+    min-height: 64px;
+    padding-block: 10px;
+}
+
+.workspace-search {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    max-width: 590px;
+}
+
+.tandora-ui .workspace-topbar .workspace-search input[type="search"]:not([type="hidden"]) {
+    width: 100%;
+    min-width: 0;
+    border-radius: 999px 0 0 999px !important;
+    background: var(--t-canvas) !important;
+    padding-inline: 16px !important;
+}
+
+.workspace-search button {
+    min-height: 43px;
+    padding-inline: 15px;
+    border: 1px solid #d6dce6;
+    border-left: 0;
+    border-radius: 0 999px 999px 0;
+    background: var(--t-surface);
+    color: var(--t-ink);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.tandora-ui:has(.workspace-nav) .updates-page {
+    background: var(--t-surface);
+}
+
+.tandora-ui .updates-page > .container {
+    max-width: 690px;
+}
+
+.update-list-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.update-list-heading h1 {
+    color: var(--t-ink);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -.035em;
+    margin: 0;
+}
+
+.update-list-heading a,
+.update-filters a {
+    font-size: 13px;
+}
+
+.update-filters,
+.release-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tandora-ui .update-filters select {
+    width: auto;
+    min-height: 36px;
+    border-radius: 999px !important;
+    padding: 5px 10px !important;
+}
+
+.tandora-ui .staff-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 35px;
+    padding: 6px 13px;
+    border: 1px solid var(--t-line);
+    border-radius: 999px;
+    background: var(--t-surface);
+    color: var(--t-ink);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.tandora-ui .staff-pill:hover,
+.release-more summary:hover {
+    background: var(--t-canvas);
+    color: var(--t-blue-dark);
+}
+
+.staff-pill img {
+    width: 14px;
+    height: 14px;
+}
+
+.update-count {
+    margin: 25px 0 0;
+    color: var(--t-muted);
+    font: inherit;
+    font-size: 13px;
+}
+
+.release-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 23px 0;
+    border-bottom: 1px solid var(--t-line);
+}
+
+.release-row-body {
+    min-width: 0;
+}
+
+.release-row h2 {
+    margin: 4px 0 8px;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.tandora-ui .release-row h2 a {
+    color: var(--t-ink);
+}
+
+.tandora-ui .release-row h2 a:hover {
+    color: var(--t-blue-dark);
+    text-decoration: underline;
+}
+
+.release-category,
+.release-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--t-muted);
+    overflow-wrap: anywhere;
+}
+
+.release-category span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex: none;
+}
+
+.release-status {
+    border-radius: 999px;
+    background: #fbf3df;
+    color: #765719;
+    font-size: 12px;
+    padding: 2px 9px;
+}
+
+.release-status.is-published {
+    background: #e5f5ed;
+    color: #247550;
+}
+
+.release-actions {
+    margin-top: 14px;
+}
+
+.release-more {
+    position: relative;
+    flex: none;
+    color: var(--t-muted);
+}
+
+.release-more summary {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    list-style: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.release-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.release-more summary:focus-visible {
+    outline: 2px solid var(--t-blue);
+}
+
+.tandora-ui .release-more a {
+    position: absolute;
+    right: 0;
+    white-space: nowrap;
+    z-index: 2;
+    padding: 8px 12px;
+    border: 1px solid var(--t-line);
+    border-radius: 8px;
+    background: var(--t-surface);
+    color: #a33d50;
+    font-size: 13px;
+}
+
+.tandora-ui .staff-editor.section-wrapper {
+    padding: 0 0 56px;
+    min-height: calc(100vh - 60px);
+}
+
+.tandora-ui .staff-editor .editor-heading {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    min-height: 64px;
+    margin: 0;
+    padding: 12px clamp(16px, 3vw, 36px);
+    background: var(--t-surface);
+}
+
+.editor-location {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    color: var(--t-muted);
+    font-size: 14px;
+}
+
+.tandora-ui .editor-location h1 {
+    margin: 0;
+    font-size: 16px;
+    letter-spacing: -.015em;
+    color: var(--t-ink);
+}
+
+.editor-cover {
+    height: clamp(125px, 20vw, 270px);
+    background: linear-gradient(150deg, #172033, #2449bb 62%, #315bd6);
+}
+
+.editor-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tandora-ui .staff-editor > .editor-document {
+    width: min(calc(100% - 32px), 760px);
+    padding: 0;
+    margin: 38px auto 0;
+    position: relative;
+}
+
+.tandora-ui .staff-editor .editor-cover + .editor-document {
+    margin-top: -28px;
+}
+
+.tandora-ui .editor-document .signin-form,
+.tandora-ui .editor-document .preview-content {
+    padding: clamp(22px, 4vw, 44px);
+}
+
+.tandora-ui .editor-document #id_title {
+    padding: 6px 0 13px !important;
+    border-width: 0 0 1px !important;
+    border-radius: 0 !important;
+    font-size: clamp(21px, 3vw, 32px) !important;
+}
+
+.preview-document-heading {
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--t-line);
+}
+
+.preview-document-heading h1 {
+    font: inherit;
+    font-size: clamp(27px, 4vw, 40px);
+    line-height: 1.16;
+    color: var(--t-ink);
+    overflow-wrap: anywhere;
+}
+
+.tandora-ui .auth-page .signin-form {
+    box-shadow: 0 12px 42px #1720330a;
+}
+
+@media (max-width: 767px) {
+    .tandora-ui .staff-editor .editor-heading {
+        position: static;
+    }
+}
+
+@media (max-width: 460px) {
+    .tandora-ui .workspace-topbar:has(.workspace-search) {
+        flex-wrap: wrap-reverse;
+    }
+
+    .workspace-search {
+        flex-basis: 100%;
+    }
+}
+
+/* Management pages share the Updates column, dividers, and controls. */
+.update-list-heading {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.release-meta,
+.management-description,
+.billing-support {
+    margin: 0;
+    font-family: inherit;
+    color: var(--t-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.management-description ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+.billing-details > div {
+    display: grid;
+    grid-template-columns: minmax(105px, 1fr) minmax(0, 2fr);
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--t-line);
+}
+
+.billing-details dt {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--t-muted);
+}
+
+.billing-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Route context, settings panels, and workspace navigation. */
+.workspace-location {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--t-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.workspace-location strong {
+    color: var(--t-ink);
+    font-weight: 600;
+}
+
+.tandora-ui .workspace-topbar .primary-button,
+.tandora-ui .workspace-topbar .workspace-avatar {
+    margin-left: auto;
+    flex: none;
+}
+
+.tandora-ui .workspace-nav .nav-label {
+    padding: 13px 12px 4px;
+    text-transform: uppercase;
+}
+
+.tandora-ui .workspace-nav .nav-group-links > a {
+    min-height: 34px;
+    margin-block: 0;
+}
+
+.management-summary {
+    margin: 6px 0 0;
+    color: var(--t-muted);
+    font: inherit;
+    font-size: 14px;
+}
+
+.tandora-ui .settings-document .form-group + .form-group {
+    padding-top: 18px;
+    border-top: 1px solid var(--t-line);
+}
+
+.tandora-ui .settings-document .editor-notice,
+.tandora-ui .editor-document .editor-notice {
+    padding: 16px 20px;
+    border: 1px solid var(--t-line);
+    border-radius: 12px;
+    background: var(--t-surface);
+}
+
+.editor-location > span + h1::before {
+    content: "/";
+    margin-right: 12px;
+    color: var(--t-muted);
+    font-weight: 400;
+}
+
+@media (max-width: 650px) {
+    .tandora-ui .workspace-topbar:has(.workspace-search) {
+        flex-wrap: wrap;
+    }
+
+    .workspace-location {
+        order: 0;
+    }
+
+    .workspace-search {
+        flex-basis: 100%;
+        order: 2;
+    }
+}
+
+:root {
+    --t-ink: var(--ui-ink);
+    --t-muted: var(--ui-muted);
+    --t-blue: var(--ui-blue);
+    --t-blue-dark: var(--ui-blue-hover);
+    --t-line: var(--ui-line);
+    --t-surface: var(--ui-surface);
+    --t-canvas: var(--ui-canvas);
+    --t-radius: var(--ui-panel-radius);
+}
+
+.tandora-ui :is(.updates-page > .container, .staff-editor > .editor-document) {
+    max-width: var(--ui-content-width);
+}
+
+.tandora-ui :is(.primary-button, .staff-pill, .editor-actions .submit-btn, .auth-page .submit-btn) {
+    min-height: var(--ui-control-height);
+}
+
+.tandora-ui :is(.release-row h2, .editor-location h1, .update-list-heading h1) {
+    line-height: 1.3;
+}
+
+.preview-document-heading > .category-label {
+    margin-bottom: 14px;
+}
+
+.tandora-ui .workspace-nav .nav-group > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 34px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    color: var(--t-ink);
+    font-size: 11px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.nav-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-group > summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+}
+
+.nav-group[open] > summary::after {
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.nav-group + .nav-group {
+    margin-top: 10px;
+}
+
+.nav-group > summary:hover,
+.desktop-nav-toggle:hover {
+    background: var(--t-canvas);
+}
+
+.nav-group > summary:focus-visible {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: -2px;
+}
+
+.desktop-nav-toggle {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .workspace-nav .workspace-brand {
+        padding-right: 30px;
+    }
+
+    .desktop-nav-toggle {
+        display: grid;
+        position: absolute;
+        top: 18px;
+        right: 12px;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 1px solid var(--t-line);
+        border-radius: 7px;
+        background: var(--t-surface);
+        color: var(--t-ink);
+        font: inherit;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .tandora-ui.workspace-nav-collapsed {
+        --t-sidebar: 56px;
+    }
+
+    .tandora-ui.workspace-nav-collapsed .workspace-nav {
+        align-items: center;
+        padding-inline: 0;
+        gap: 12px;
+    }
+
+    .tandora-ui.workspace-nav-collapsed .workspace-nav .workspace-brand {
+        padding: 0;
+    }
+
+    .workspace-nav-collapsed .workspace-brand > span,
+    .workspace-nav-collapsed .workspace-nav-content {
+        display: none;
+    }
+
+    .workspace-nav-collapsed .desktop-nav-toggle {
+        position: static;
+    }
+
+    .workspace-nav-collapsed .desktop-nav-toggle span {
+        transform: rotate(180deg);
+    }
+}

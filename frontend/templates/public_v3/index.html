@@ -6,25 +6,25 @@
 {% if company.pinnedchangelog.changelog %}
 <div class="letest-blog section-gap">
     <div class="container">
-        <div class="row">
+        <div class="row pinned-release">
             <div class="col-lg-6 col-xl-7">
                 <h2 class="heading title">Pinned</h2>
                 {% if company.pinnedchangelog.changelog.featured_image %}
-                    <img src="{{ company.pinnedchangelog.changelog.featured_image.url }}" alt="Image">
+                    <img src="{{ company.pinnedchangelog.changelog.featured_image.url }}" alt="">
                 {% else %}
-                    <img src="{% static 'branding/tandora-illustration.png' %}" alt="Image">
+                    <img src="{% static 'branding/tandora-illustration.png' %}" alt="">
                 {% endif %}
             </div>
             <div class="col-lg-6 col-xl-5">
                     <div class="blog-content">
                         <div class="content-header">
-                            <h6>{{ company.pinnedchangelog.changelog.created_at|naturaltime }}</h6>
-                            <a href="javascript:void(0)" class="feature-btn" style="color: {{ company.pinnedchangelog.changelog.category.color }}; border: 1px solid {{ company.pinnedchangelog.changelog.category.color }};">{{ company.pinnedchangelog.changelog.category }}</a>
+                            <time datetime="{{ company.pinnedchangelog.changelog.created_at|date:'c' }}">{{ company.pinnedchangelog.changelog.created_at|date:"M j, Y" }}</time>
+                            {% include 'shared/category_label.html' with category=company.pinnedchangelog.changelog.category only %}
                         </div>
                         <div class="content-body">
-                            <h2>{{ company.pinnedchangelog.changelog.title|truncatechars:30 }}</h2>
+                            <h2>{{ company.pinnedchangelog.changelog.title }}</h2>
                             <p>{{ company.pinnedchangelog.changelog.content|extract_text_and_truncate }}</p>
-                            <a href="/{{ company_name|slugify }}/{{ terminology|slugify }}/{{ company.pinnedchangelog.changelog.slug }}" class="">Read <img src="{% static 'public/icons/read.svg' %}" alt="read"> </a>
+                            <a href="/{{ company_name|slugify }}/{{ terminology|slugify }}/{{ company.pinnedchangelog.changelog.slug }}" class="">Read update <img src="{% static 'public/icons/read.svg' %}" alt="read"> </a>
                         </div>
                     </div>
             </div>
@@ -39,20 +39,19 @@
             <div class="col-md-6 col-lg-4">
                 <div class="blog-card">
                     {% if changelog.featured_image %}
-                    <img src="{{ changelog.featured_image.url }}" alt="Image">
+                    <img src="{{ changelog.featured_image.url }}" alt="">
                     {% else %}
-                    <img src="{% static 'branding/tandora-illustration.png' %}" class="blog-img" alt="Blog">
+                    <img src="{% static 'branding/tandora-illustration.png' %}" class="blog-img" alt="">
                     {% endif %}
                     <div class="content">
-                        <h6>{{ changelog.created_at|naturaltime }}</h6>
-                        <h2>{{ changelog.title|truncatechars:30 }}</h2>
+                        <time datetime="{{ changelog.created_at|date:'c' }}">{{ changelog.created_at|date:"M j, Y" }}</time>
+                        <h2>{{ changelog.title }}</h2>
                         <div class="body-btn">
-                            <a href="javascript:void(0)" class="feature-btn" style="color: {{ changelog.category.color }}; border: 1px solid {{ changelog.category.color }};">{{ changelog.category }}</a>
-                            <!--a href="javascript:void(0)" class="feature-btn impr">improvement</a-->
+                            {% include 'shared/category_label.html' with category=changelog.category only %}
                         </div>
                         <p>{{ changelog.content|extract_text_and_truncate }}</p>
                         <div class="read">
-                            <a href="/{{ company_name|slugify }}/{{ terminology|slugify }}/{{ changelog.slug }}">Read <img src="{% static 'public/icons/read.svg' %}" alt="Arrow"></a>
+                            <a href="/{{ company_name|slugify }}/{{ terminology|slugify }}/{{ changelog.slug }}">Read update <img src="{% static 'public/icons/read.svg' %}" alt="Arrow"></a>
                             <h5> <img src="{% static 'branding/eye.svg' %}" alt="Eye"> {{ changelog.view_count }}</h5>
                         </div>
                     </div>
@@ -68,12 +67,7 @@
                 {% if changelogs.has_previous %}
                 <li><a href="?page={{ changelogs.previous_page_number }}" class="prev"> <img src="{% static 'public/icons/pagi-arrow.svg' %}" alt="Arrow"> Prev</a></li>
                 {% endif %}
-                <!--li><a href="javascript:void(0)" class="num">1</a></li-->
-                <li><a href="javascript:void(0)" class="num active">{{ changelogs.number }}</a></li>
-                <li><a href="#" class="num d-none d-md-block">...</a></li>
-                <!--li><a href="javascript:void(0)" class="num d-none d-md-block">10</a></li>
-                <li><a href="javascript:void(0)" class="num d-none d-md-block">11</a></li>
-                <li><a href="javascript:void(0)" class="num d-none d-md-block">12</a></li-->
+                <li><span class="current-page" aria-current="page">Page {{ changelogs.number }} of {{ changelogs.paginator.num_pages }}</span></li>
                 {% if changelogs.has_next %}
                 <li><a href="?page={{ changelogs.next_page_number }}" class="next active"> Next <img src="{% static 'public/icons/pagi-arrow.svg' %}" alt="Arrow"> </a></li>
                 {% endif %}

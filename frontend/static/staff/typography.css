@@ -1,0 +1,5 @@
+/* Zoho Puvi is self-hosted from Zoho's official public font CDN. */
+@font-face{font-family:"Zoho Puvi";src:url("fonts/Zoho_Puvi_Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Zoho Puvi";src:url("fonts/Zoho_Puvi_Medium.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"Zoho Puvi";src:url("fonts/Zoho_Puvi_Semibold.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Zoho Puvi";src:url("fonts/Zoho_Puvi_Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}

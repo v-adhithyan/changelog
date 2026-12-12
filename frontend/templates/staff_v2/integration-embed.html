@@ -1,5 +1,15 @@
 {% extends "staff_v2/base.html" %}
 {% block content %}
-{% include 'staff_v2/menu_postlogin.html' %}
-<section class="section-wrapper"><div class="container"><div class="page-heading"><div><p class="eyebrow">CONNECTED WORKFLOWS</p><h1>{{ title }}</h1><p>Connect your updates to the tools your team already uses.</p></div><a href="/staff/manage/integrations" class="glass-primary">Back to integrations</a></div><div class="update-preview"><div class="preview-content">{{ embed|safe }}</div></div></div></section>
+{% include 'staff_v2/menu_postlogin.html' with hide_workspace_topbar=True %}
+<main id="main-content" class="section-wrapper staff-editor">
+    <header class="editor-heading">
+        <div class="editor-location">
+            <a href="{% url 'frontend-view-integrations' %}">← Integrations</a>
+            <h1>{{ title }}</h1>
+        </div>
+    </header>
+    <div class="container editor-document">
+        <div class="update-preview"><div class="preview-content">{{ embed|safe }}</div></div>
+    </div>
+</main>
 {% endblock %}

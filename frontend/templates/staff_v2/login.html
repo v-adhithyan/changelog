@@ -13,48 +13,25 @@
     </div>
     {% endfor %}
     {% endif %}
-    <section class="section-wrapper signin-page">
+    <main id="main-content" class="section-wrapper signin-page auth-page">
         <div class="container">
-            <div class="row align-center">
-                <div class="col-12 col-sm-12 col-md-12 col-lg-7">
-                    <div class="title">
-                        <p class="eyebrow">GOOD TO SEE YOU AGAIN</p><h2>Small updates.<br><span>Big connections.</span></h2>
-                        <p>Share what’s new. Keep your customers close.</p>
-                    </div>
-                    <div class="profile-image">
-                        <img src="{% static 'branding/tandora-illustration.png' %}" alt="profile-image">
-                    </div>
-                </div>
-                <div class="col-12 col-sm-12 col-md-12 col-lg-5">
-                    <div class="signin-form">
-                        <div class="account-content"><div class="form-heading"><span class="form-kicker">YOUR WORKSPACE AWAITS</span><h1>Welcome back</h1><p>Sign in to pick up where you left off.</p></div>
-                            <form method="post" class="form" id="login_form" action="/login">
-                               {% csrf_token %}
-                                {{ form|crispy }}
-                                <div class="remember wow fadeInRight" data-wow-delay="0.4s">
-                                    <a class="forgot-pass" href="/forgot-password">Forgot password?</a>
-                                </div>
-                                <div class="theme-button">
-                                    <button type="submit" class="submit-btn">Sign in to your workspace <span>→</span></button>
-                                </div>
-                            </form><p class="auth-form-footer">New to Tandora? <a href="/signup">Create an account</a></p>
-                            <!--div class="form-footer wow fadeIn" data-wow-delay="0.8s">
-                                <p class="border-bottom wow fadeIn" data-wow-delay="0.9s">
-                                    <span> or cintinue with </span></p>
-                                <div class="social-share wow fadeIn" data-wow-delay="1s">
-                                    <a href="https://www.facebook.com/" class="facebook-btn"><img
-                                            src="assets/images/facebook-icon.svg" alt="facebook"></a>
-                                    <a href="https://www.google.com/" class="google-btn"><img
-                                            src="assets/images/google-icon.svg" alt="google"></a>
-                                    <a href="https://www.twitter.com/" class="twitter-btn"><img
-                                            src="assets/images/twitter.svg" alt="twitter"></a>
-                                </div>
-                            </div-->
+            <div class="signin-form">
+                <div class="account-content">
+                    <div class="form-heading"><h1>Sign in to Tandora</h1></div>
+                    <form method="post" class="form" id="login_form" action="/login">
+                       {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="remember wow fadeInRight" data-wow-delay="0.4s">
+                            <a class="forgot-pass" href="/forgot-password">Forgot password?</a>
                         </div>
-                    </div>
+                        <div class="theme-button">
+                            <button type="submit" class="submit-btn">Sign in <span aria-hidden="true">→</span></button>
+                        </div>
+                    </form>
+                    <p class="auth-form-footer">New to Tandora? <a href="/signup">Create an account</a></p>
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 </div>
 {% endblock %}

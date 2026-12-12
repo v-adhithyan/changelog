@@ -1,0 +1,65 @@
+body {
+    margin: 0;
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+    font-family: "Zoho Puvi", system-ui, sans-serif;
+}
+
+#c-banner {
+    padding: 24px 16px;
+}
+
+#c-banner h1 {
+    font-family: inherit;
+    font-size: clamp(22px, 5vw, 30px);
+    overflow-wrap: anywhere;
+}
+
+#banner-tag-line {
+    margin: 6px 0 0;
+    text-align: center;
+}
+
+.widget-releases {
+    max-width: var(--ui-content-width);
+    padding: 12px 18px 28px;
+}
+
+.widget-releases .article-preview {
+    margin: 0;
+    padding: 20px 0;
+    border: 0;
+    border-bottom: 1px solid var(--ui-line);
+}
+
+.widget-releases h2 {
+    margin: 0 0 8px;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.widget-release-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--ui-muted);
+    font-size: 13px;
+}
+
+.widget-release-content {
+    margin-top: 14px;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+}
+
+.widget-release-content :is(img, video, iframe) {
+    max-width: 100%;
+}
+
+.widget-empty {
+    padding: 16px 0;
+    color: var(--ui-muted);
+}

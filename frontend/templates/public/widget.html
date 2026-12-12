@@ -1,32 +1,26 @@
 {% extends "base.html" %}
-{% load humanize %}
+{% load static %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'staff/typography.css' %}">
+<link rel="stylesheet" href="{% static 'staff/design-tokens.css' %}">
+<link rel="stylesheet" href="{% static 'public/widget.css' %}">
+{% endblock %}
 {% block content %}
 {% include 'public/banner.html' %}
-<div class="container page">
+<main class="container page widget-releases">
     {% for changelog in changelogs|slice:changelog_limit %}
-    <div class="row">
-        <div class="col-md-12">
-            <div class="article-preview">
-                <!--div class="article-meta">
-                        Mete
-                    <div class="info">
-                        Info
-                    </div>
-                    <span class="date">Date</span>
-                </div-->
-                <div>
-                    <h2><!--a href="/{{ company_name}}/{{ terminology }}/{{ changelog.slug }}"-->{{ changelog.title }}<!--/a--></h2>
-                    <span class="category" style="background-color: {{ changelog.category.color }};">&nbsp{{ changelog.category.name }}&nbsp</span><br>
-                    <i><span style="color:grey;">Created: {{ changelog.created_at|naturaltime }}</span><br></i><br>
-                    <span style="font-color:black;">{{ changelog.content|safe }}</span>
-                    <!--span><a href="/{{ company_name}}/{{ terminology }}/{{ changelog.slug }}">Read more..</a></span-->
-                </div>
-            </div>
-            <hr>
+    <article class="article-preview">
+        <h2>{{ changelog.title }}</h2>
+        <div class="widget-release-meta">
+            {% include 'shared/category_label.html' with category=changelog.category only %}
+            <time datetime="{{ changelog.created_at|date:'c' }}">{{ changelog.created_at|date:"M j, Y" }}</time>
         </div>
-    </div>
+        <div class="widget-release-content">{{ changelog.content|safe }}</div>
+    </article>
+    {% empty %}
+    <p class="widget-empty">No updates published yet.</p>
     {% endfor %}
-</div>
+</main>
 <script>
     {% include 'public/customize-page.js' %}
 </script>

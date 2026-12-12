@@ -10,12 +10,13 @@
     }
 </script>
 <div class="container public-links">
+    <h2>Links</h2>
     {% for link in all_links %}
-        <div class="row" style="margin-top: 20px; margin-left: 5px; margin-right: 5px;">
-            <a href="{{ link.url }}" onclick="trackClick({{ link.id }});" target="_blank" role="button" class="btn btn-dark btn-lg btn-block active">{{ link.title }}</a>
-        </div>
+    <a class="public-link-row" href="{{ link.url }}" onclick="trackClick({{ link.id }});" target="_blank" rel="noopener">
+        <span>{{ link.title }}</span><span aria-hidden="true">↗</span>
+    </a>
     {% empty %}
-        <h3>{{ company_name }} has not added any links. </h3>
+    <p class="empty-state">No links yet.</p>
     {% endfor %}
 </div>
 {% endblock %}

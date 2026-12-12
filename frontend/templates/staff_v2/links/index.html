@@ -1,42 +1,21 @@
-{% extends "staff_v2/base.html" %}
-{% load static %}
-{% block content %}
-<div class="main-wrapper">
-    {% include 'staff_v2/menu_postlogin.html' %}
-    <section class="section-wrapper listing-page">
-        <div class="container">
-            <div class="page-heading"><div><p class="eyebrow">YOUR COMPANY, CONNECTED</p><h1>Links that lead somewhere.</h1><p>Bring your most useful destinations together.</p></div><a href="/staff/manage/links/create-link" class="glass-primary">＋ Add link</a></div>
-            <div class="row align-center">
-                <div class="container grid-container">
-                    <div class="row">
-                        {% for link in object_list %}
-                        <div class="col-12 col-md-6 col-lg-6">
-                            <div class="card listing">
-                                <div class="listing-text Doctorparoma-text">
-                                    <h3>{{ link.title }}</h3>
-                                    <p>{{ link.url }} </p>
-                                    <div class="listing-button">
-                                        <ul>
-                                            <li>
-                                                <button onclick="location.href='/staff/manage/links/edit-link/{{ link.id }}'">
-                                                    <img src="{% static 'branding/edit.svg' %}"><span>Edit</span>
-                                                </button>
-                                            </li>
-                                            <li>
-                                                <button onclick="location.href='/staff/manage/links/delete-link/{{ link.id }}'">
-                                                    <img src="{% static 'branding/delete.svg' %}"><span>Delete</span>
-                                                </button>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</div>
+{% extends "staff_v2/management_list.html" %}
+{% block list_heading %}Links{% endblock %}
+{% block list_summary %}Manage the destinations shown on your company’s public links page.{% endblock %}
+{% block list_action %}<a href="{% url 'frontend-create-link' %}" class="primary-button">＋ Add link</a>{% endblock %}
+{% block list_rows %}
+{% for link in object_list %}
+<article class="release-row">
+    <div class="release-row-body">
+        <h2>{{ link.title }}</h2>
+        <p class="release-meta">{{ link.url }}</p>
+        <div class="release-actions"><a class="staff-pill" href="{% url 'frontend-edit-link' link.id %}">Edit</a></div>
+    </div>
+    <details class="release-more">
+        <summary aria-label="More actions for {{ link.title }}">⋯</summary>
+        <a href="{% url 'frontend-delete-link' link.id %}" data-confirm-delete>Delete link</a>
+    </details>
+</article>
+{% empty %}
+<p class="update-count">No links yet.</p>
+{% endfor %}
 {% endblock %}

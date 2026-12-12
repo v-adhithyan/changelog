@@ -4,33 +4,22 @@
 {% block content %}
 <div class="main-wrapper">
     {% include 'staff_v2/menu_prelogin.html' %}
-    <section class="section-wrapper signin-page">
+    <main id="main-content" class="section-wrapper signin-page auth-page">
         <div class="container">
-            <div class="row align-center">
-                <div class="col-12 col-sm-12 col-md-12 col-lg-6">
-                    <div class="title">
-                        <h3>{{ title }}</h3>
-                    </div>
-                    <div class="profile-image">
-                        <img src="{% static 'branding/tandora-illustration.png' %}" alt="profile-image">
-                    </div>
-                </div>
-                <div class="col-12 col-sm-12 col-md-12 col-lg-6">
-                    <div class="signin-form">
-                        <div class="account-content">
-                            <form method="POST" class="form" action="">
-                                {% csrf_token %}
-                                {{ form|crispy }}
-                                <div class="theme-button">
-                                    <button type="submit" class="submit-btn">Submit</button>
-                                </div>
-                            </form>
+            <div class="signin-form">
+                <div class="account-content">
+                    <div class="form-heading"><h1>{{ title }}</h1></div>
+                    <form method="POST" class="form" action="">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="theme-button">
+                            <button type="submit" class="submit-btn">Submit</button>
                         </div>
-                    </div>
+                    </form>
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 </div>
 <script>
         let apiKey = document.getElementById('id_api_key');

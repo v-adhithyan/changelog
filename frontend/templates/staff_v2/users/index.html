@@ -1,58 +1,28 @@
-{% extends "staff_v2/base.html" %}
-{% load static %}
-{% block content %}
-<div class="main-wrapper">
-    {% include 'staff_v2/menu_postlogin.html' %}
-    <section class="section-wrapper listing-page">
-        <div class="container">
-            <div class="row align-center">
-                <div class="col-12 col-sm-12 col-md-12 col-lg-6">
-                    <div class="title">
-                        <h2>Manage Users<br><span><a style="color:blue;text-decoration:underline;" href="/staff/manage/users/create-user">Create User</a></span></h2>
-                    </div>
-                </div>
-                <div class="container grid-container">
-                    <div class="row">
-                        {% for user in object_list %}
-                        <div class="col-12 col-md-6 col-lg-6">
-                            <div class="card listing">
-                                <div class="listing-text Doctorparoma-text">
-                                    <h3>{{ user.name }}</h3>
-                                    <h4>{{ user.email }}</h4>
-                                    <div class="listing-button">
-                                        <ul>
-                                            <li>
-                                                <button onclick="location.href='/staff/manage/users/edit-user/{{ user.id }}'">
-                                                    <img src="{% static 'branding/edit.svg' %}"><span>Edit</span>
-                                                </button>
-                                            </li>
-                                            {% if user.is_active %}
-                                            <li>
-                                                <button onclick="location.href='/staff/manage/users/deactivate-user/{{ user.id }}'">
-                                                    <span>Deactivate</span>
-                                                </button>
-                                            </li>
-                                            {% else %}
-                                            <li>
-                                                <button onclick="location.href='/staff/manage/users/activate-user/{{ user.id }}'">
-                                                    <span>Activate</span>
-                                                </button>
-                                            </li>
-                                            {% endif %}
-                                            <li>
-                                                <button onclick="location.href='/staff/manage/users/reset-password/{{ user.id }}'">
-                                                    <span>Reset Password</span></button>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            </div>
+{% extends "staff_v2/management_list.html" %}
+{% block list_heading %}Team{% endblock %}
+{% block list_summary %}Manage who can sign in to this workspace.{% endblock %}
+{% block list_action %}<a href="{% url 'frontend-create-user' %}" class="primary-button">＋ Add user</a>{% endblock %}
+{% block list_rows %}
+{% for user in object_list %}
+<article class="release-row">
+    <div class="release-row-body">
+        <h2>{{ user.name }}</h2>
+        <div class="release-meta">
+            <span class="release-status{% if user.is_active %} is-published{% endif %}">{% if user.is_active %}Active{% else %}Inactive{% endif %}</span>
+            <span>{{ user.email }}</span>
         </div>
-    </section>
-</div>
+        <div class="release-actions">
+            <a class="staff-pill" href="{% url 'frontend-edit-user' user.id %}">Edit</a>
+            {% if user.is_active %}
+            <a class="staff-pill" href="{% url 'frontend-deactivate-user' user.id %}">Deactivate</a>
+            {% else %}
+            <a class="staff-pill" href="{% url 'frontend-activate-user' user.id %}">Activate</a>
+            {% endif %}
+            <a class="staff-pill" href="{% url 'frontend-admin-reset-password' user.id %}">Reset password</a>
+        </div>
+    </div>
+</article>
+{% empty %}
+<p class="update-count">No team members yet.</p>
+{% endfor %}
 {% endblock %}

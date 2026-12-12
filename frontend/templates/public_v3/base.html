@@ -7,7 +7,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport"
-          content="width=device-width, initial-scale=1, minimum-scale=1.0, maximum-scale = 1.0, user-scalable = no">
+          content="width=device-width, initial-scale=1">
     <meta name="format-detection" content="telephone=no" />
 
     <meta name="keywords" content="Tandora, Changelog, SAAS">
@@ -33,26 +33,34 @@
     <meta name="description" content="Recent updates, announcements, release notes, improvements, changelogs from {{ company_name|title }}">
     {% endif %}
     <meta name=twitter:card content=summary_large_image>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="{% static 'branding/tandora-logo.png' %}" rel="shortcut icon" type="image/x-icon" />
     <link rel="stylesheet" href="{% static 'public/vendor/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'public/style.css' %}">
+    <link rel="stylesheet" href="{% static 'staff/typography.css' %}">
+    <link rel="stylesheet" href="{% static 'staff/design-tokens.css' %}">
+    <link rel="stylesheet" href="{% static 'public/style.css' %}?v=ui-2">
 </head>
 
 <body>
+<a class="public-skip" href="#main-content">Skip to content</a>
 
 <header>
     <div class="container">
         <div class="header-inner">
-            <div class="logo">
+            <a class="public-brand" href="{{ company.website }}">
                 {% if company.settings.company_logo %}
-                <a href="{{ company.website }}"><img src="{{ company.settings.company_logo }}" alt="Logo" width="36" height="38"></a>
+                <img src="{{ company.settings.company_logo }}" alt="">
                 {% else %}
-                <a href="{{ company.website }}"><img src="{% static 'branding/tandora-logo.png' %}" alt="Logo" width="36" height="38"></a>
+                <img src="{% static 'branding/tandora-logo.png' %}" alt="">
                 {% endif %}
-            </div>
+                <span>{{ company.company_name }}</span>
+            </a>
+            <nav class="public-nav" aria-label="Company pages">
+                {% url 'frontend-public-index' company=company_name|slugify changelog_terminology=terminology|slugify as public_changelog_url %}
+                <a href="{{ public_changelog_url }}"{% if request.resolver_match.url_name == 'frontend-public-index' %} aria-current="page"{% endif %}>{{ terminology|capfirst }}</a>
+                <a href="{% url 'frontend-company-public-index' company=company_name|slugify %}"{% if request.resolver_match.url_name == 'frontend-company-public-index' %} aria-current="page"{% endif %}>Links</a>
+            </nav>
+            {% if search_enabled %}
             <div class="right">
-                {% if search_enabled %}
                 <div class="header-search d-none d-md-block">
                     <input type="text" name="search" placeholder="Search">
                     <img src="{% static 'public/icons/search.svg' %}" alt="">
@@ -69,22 +77,19 @@
                         </form>
                     </div>
                 </div>
-                {% endif %}
-                <!--div class="mode-switch">
-                    <a href="javascript:void(0)" class="dark-btn"><img src="https://tandora-production.s3.amazonaws.com/assets/assets/public_v3/images/dark.svg" alt="Dark"></a>
-                    <a href="javascript:void(0)" class="light-btn"><img src="https://tandora-production.s3.amazonaws.com/assets/assets/public_v3/images/light.svg" alt="Light"></a>
-                </div-->
             </div>
+            {% endif %}
         </div>
     </div>
 </header>
-<div class="main-wrapper">
+<main id="main-content" class="main-wrapper" tabindex="-1">
+    {% block banner %}
     <div class="page-banner">
         <div class="container">
             <div class="row justify-content-between align-items-center">
                 <div class="col-md-7 col-xl-8">
                     <div class="title">
-                        <h2>{{ banner_title }}</h2>
+                        <h1>{{ banner_title }}</h1>
                         {% if show_banner_tagline %}
                             <p>{{ banner_tagline }}</p>
                         {% endif %}
@@ -93,9 +98,10 @@
             </div>
         </div>
     </div>
+    {% endblock %}
     {% block content %}
     {% endblock %}
-</div>
+</main>
 <footer>
     <div class="container">
         <div class="main-footer">

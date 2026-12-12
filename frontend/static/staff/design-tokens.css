@@ -1,0 +1,33 @@
+:root {
+    --ui-ink: #172033;
+    --ui-muted: #596579;
+    --ui-blue: #315bd6;
+    --ui-blue-hover: #2449bb;
+    --ui-line: #e4e8ef;
+    --ui-focus: #7896ed;
+    --ui-surface: #fff;
+    --ui-canvas: #f7f8fa;
+    --ui-panel-radius: 12px;
+    --ui-content-width: 760px;
+    --ui-control-height: 40px;
+}
+
+.category-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    border: 1px solid var(--ui-line);
+    border-radius: 999px;
+    color: var(--ui-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.category-dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}

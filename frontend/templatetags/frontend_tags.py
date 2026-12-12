@@ -60,3 +60,45 @@ def replace_changelog_with_page(value):
     if 'changelog' in value:
         value = value.replace('changelog', 'page')
     return value
+
+
+_STAFF_SECTIONS = {
+    'frontend-staff-index': ('Publishing', 'Updates', 'frontend-staff-index'),
+    'frontend-create-changelog': ('Publishing', 'Updates', 'frontend-staff-index'),
+    'frontend-edit-changelog': ('Publishing', 'Updates', 'frontend-staff-index'),
+    'frontend-view-changelog': ('Publishing', 'Updates', 'frontend-staff-index'),
+    'frontend-view-links': ('Publishing', 'Links', 'frontend-view-links'),
+    'frontend-create-link': ('Publishing', 'Links', 'frontend-view-links'),
+    'frontend-edit-link': ('Publishing', 'Links', 'frontend-view-links'),
+    'frontend-view-categories': ('Publishing', 'Categories', 'frontend-view-categories'),
+    'frontend-create-category': ('Publishing', 'Categories', 'frontend-view-categories'),
+    'frontend-edit-category': ('Publishing', 'Categories', 'frontend-view-categories'),
+    'frontend-manage-pinned-changelog': ('Publishing', 'Pinned update', None),
+    'frontend-manage-changelog-settings': ('Settings', 'Update settings', None),
+    'frontend-manage-widget': ('Settings', 'Widget', None),
+    'frontend-manage-public-page': ('Settings', 'Public page', None),
+    'frontend-view-integrations': ('Settings', 'Integrations', 'frontend-view-integrations'),
+    'frontend-edit-integrations': ('Settings', 'Integrations', 'frontend-view-integrations'),
+    'frontend-integrations-embed': ('Settings', 'Integrations', 'frontend-view-integrations'),
+    'frontend-view-users': ('Administration', 'Team', 'frontend-view-users'),
+    'frontend-create-user': ('Administration', 'Team', 'frontend-view-users'),
+    'frontend-edit-user': ('Administration', 'Team', 'frontend-view-users'),
+    'frontend-profile-form': ('Administration', 'My profile', None),
+    'frontend-company-form': ('Administration', 'Company', None),
+    'frontend-billing-page': ('Administration', 'Billing', None),
+}
+
+
+@register.simple_tag(takes_context=True)
+def staff_location(context):
+    from django.urls import reverse
+
+    match = context['request'].resolver_match
+    route = match.url_name if match else None
+    group, name, parent = _STAFF_SECTIONS.get(route, ('Workspace', 'Tandora', None))
+    return {
+        'group': group,
+        'name': name,
+        'parent_url': reverse(parent) if parent and parent != route else '',
+        'is_update_editor': route in ('frontend-create-changelog', 'frontend-edit-changelog'),
+    }

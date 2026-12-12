@@ -5,6 +5,7 @@ from urllib.parse import unquote, urljoin
 from django.contrib import messages
 from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
 from django.db import transaction
+from django.db.models import Q
 from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404
 from django.urls import reverse
@@ -35,18 +36,33 @@ class ChangeLogList(custom_views.TandoraListViewMixin):
     template_name = 'app.html'
 
     def get_template_names(self):
-        if int(self.request.GET.get('page', 1)) > 1:
+        if self.request.GET.get('page', '1') != '1':
             return ['staff_v2/changelogs/index.html']
         return ['app.html']
 
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
-        context['title'] = 'Dashboard'
+        context['title'] = 'Updates'
+        context['update_query'] = self.request.GET.get('q', '').strip()
+        context['update_status'] = self.request.GET.get('status', '')
+        context['update_order'] = self.request.GET.get('order', 'newest')
+        page_parameters = self.request.GET.copy()
+        page_parameters.pop('page', None)
+        context['update_page_parameters'] = page_parameters.urlencode()
         return context
 
     def get_queryset(self):
         company_id = self.request.session['company-id']
-        return Changelog.objects.filter(deleted=False, company__id=company_id).select_related().order_by('-created_at')
+        updates = Changelog.objects.filter(deleted=False, company__id=company_id).select_related()
+        query = self.request.GET.get('q', '').strip()
+        status = self.request.GET.get('status')
+        if query:
+            updates = updates.filter(Q(title__icontains=query) | Q(category__name__icontains=query))
+        if status in ('draft', 'published'):
+            updates = updates.filter(published=status == 'published')
+        if self.request.GET.get('order') == 'oldest':
+            return updates.order_by('created_at', 'pk')
+        return updates.order_by('-created_at', '-pk')
 
 
 @is_authenticated

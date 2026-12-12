@@ -1,6 +1,28 @@
 {% extends "staff_v2/base.html" %}
-{% load humanize %}
 {% block content %}
-{% include 'staff_v2/menu_postlogin.html' %}
-<section class="section-wrapper"><div class="container"><div class="page-heading"><div><p class="eyebrow">UPDATE PREVIEW</p><h1>{{ changelog.title }}</h1><p>{{ changelog.category.name }} · {{ changelog.created_at|naturaltime }} · {{ changelog.view_count }} views</p></div><a href="/staff/edit-changelog/{{ changelog.id }}" class="glass-primary">Edit update ↗</a></div><article class="update-preview">{% if changelog.featured_image %}<img class="preview-cover" src="{{ changelog.featured_image.url }}" alt="">{% endif %}<div class="preview-content">{{ changelog.content|safe }}</div></article></div></section>
+{% include 'staff_v2/menu_postlogin.html' with hide_workspace_topbar=True %}
+<main id="main-content" class="section-wrapper staff-editor release-preview-page">
+    <header class="editor-heading">
+        <div class="editor-location">
+            <a href="{% url 'frontend-staff-index' %}">← Updates</a>
+            <span>Preview</span>
+        </div>
+        <a href="{% url 'frontend-edit-changelog' changelog.id %}" class="primary-button">Edit update</a>
+    </header>
+    {% if changelog.featured_image %}
+    <div class="editor-cover has-image"><img src="{{ changelog.featured_image.url }}" alt=""></div>
+    {% endif %}
+    <div class="container editor-document">
+        <article class="update-preview">
+            <div class="preview-content">
+                <header class="preview-document-heading">
+                    <h1>{{ changelog.title }}</h1>
+                    <p>{{ changelog.created_at|date:"M j, Y" }} · {{ changelog.view_count }} view{{ changelog.view_count|pluralize }}</p>
+                    {% include 'shared/category_label.html' with category=changelog.category only %}
+                </header>
+                {{ changelog.content|safe }}
+            </div>
+        </article>
+    </div>
+</main>
 {% endblock %}

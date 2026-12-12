@@ -2,7 +2,7 @@ let banner = document.getElementById('c-banner');
 {% if company.publicpage.banner_color %}
     banner.style.backgroundColor = "{{ company.publicpage.banner_color }}";
 {% else %}
-    banner.style.backgroundColor = "#428bca";
+    banner.style.backgroundColor = "#315bd6";
 {% endif %}
 {% if company.publicpage.banner_font_color %}
     banner.style.color = '{{ company.publicpage.banner_font_color }}';
@@ -20,5 +20,5 @@ let banner = document.getElementById('c-banner');
     fontFamily = fontFamily.replace(/\+/g, ' ');
     document.body.style.fontFamily = fontFamily;
 {% else %}
-    document.body.style.fontFamily = "Nunito";
+    document.body.style.fontFamily = '"Zoho Puvi", system-ui, sans-serif';
 {% endif %}

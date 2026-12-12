@@ -1,6 +1,8 @@
 # Tandora Changelog Development Setup
 
-Developed using Python, Django and Django Rest Framework
+Developed using Python, Django and Django Rest Framework.
+
+See the [design notes](DESIGN_NOTES.md) for the staff workspace and public release pages.
 
 ## Prerequisites
 

@@ -1,30 +1,65 @@
 {% load static %}
 {% load frontend_tags %}
+{% staff_location as location %}
 <aside class="workspace-nav" aria-label="Workspace navigation">
-  <a class="workspace-brand" href="/staff"><img src="{% static 'branding/tandora-logo.png' %}" alt="Tandora"><span>Tandora<small>Your updates, amplified.</small></span></a>
-  <button class="mobile-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu <span>☰</span></button>
-  <div class="workspace-nav-content">
-    <p class="nav-label">WORKSPACE</p>
+  <a class="workspace-brand" href="/staff" aria-label="{{ request.user.company.company_name|default:'Tandora' }} workspace"><img src="{% static 'branding/tandora-logo.png' %}" alt=""><span>{{ request.user.company.company_name|default:"Tandora" }}</span></a>
+  <button class="desktop-nav-toggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true" aria-controls="workspace-navigation">
+    <span aria-hidden="true">‹</span>
+  </button>
+  <button class="mobile-nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="workspace-navigation">Menu <span>☰</span></button>
+  <div class="workspace-nav-content" id="workspace-navigation">
     <nav>
-      <a id="menu-dashboard" href="/staff"><span class="nav-icon">▦</span>Overview</a>
-      <a id="menu-create-changelog" href="/staff/create-changelog"><span class="nav-icon">＋</span>New update</a>
-      <a href="/staff/manage/links"><span class="nav-icon">↗</span>Links</a>
-      <a href="/staff/manage/categories"><span class="nav-icon">◈</span>Categories</a>
-      <a href="/staff/manage/pinned-changelog"><span class="nav-icon">◇</span>Pinned update</a>
-      {% if request.user.company.admin == request.user %}<a href="/staff/manage/users"><span class="nav-icon">♧</span>Team</a>{% endif %}
-      <p class="nav-label">CONFIGURE</p>
-      {% if request.user.company.use_case == 'c' %}
-      <a href="/staff/manage/integrations"><span class="nav-icon">⌘</span>Integrations</a>
-      <a href="/staff/manage/widget"><span class="nav-icon">▣</span>Widget</a>
-      <a href="/staff/manage/public-page"><span class="nav-icon">◎</span>Public page</a>
-      {% endif %}
-      <a href="/staff/manage/changelog-settings"><span class="nav-icon">⚙</span>Update settings</a>
-      <a id="menu-profile" href="/staff/manage/profile/myself"><span class="nav-icon">○</span>My profile</a>
-      <a href="/staff/manage/profile/company"><span class="nav-icon">□</span>Company</a>
-      {% if request.user.company.admin == request.user %}<a id="menu-billing" href="/staff/billing"><span class="nav-icon">◷</span>Billing</a>{% endif %}
+      <details class="nav-group" open>
+        <summary class="nav-label">Publishing</summary>
+        <div class="nav-group-links">
+          <a id="menu-dashboard" href="/staff"><span class="nav-icon" aria-hidden="true">▦</span>Updates</a>
+          <a id="menu-create-changelog" href="/staff/create-changelog"><span class="nav-icon" aria-hidden="true">＋</span>New update</a>
+          <a href="/staff/manage/links"><span class="nav-icon" aria-hidden="true">↗</span>Links</a>
+          <a href="/staff/manage/categories"><span class="nav-icon" aria-hidden="true">◈</span>Categories</a>
+          <a href="/staff/manage/pinned-changelog"><span class="nav-icon" aria-hidden="true">◇</span>Pinned update</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary class="nav-label">Settings</summary>
+        <div class="nav-group-links">
+          {% if request.user.company.use_case == 'c' %}
+          <a href="/staff/manage/integrations"><span class="nav-icon" aria-hidden="true">⌘</span>Integrations</a>
+          <a href="/staff/manage/widget"><span class="nav-icon" aria-hidden="true">▣</span>Widget</a>
+          <a href="/staff/manage/public-page"><span class="nav-icon" aria-hidden="true">◎</span>Public page</a>
+          {% endif %}
+          <a href="/staff/manage/changelog-settings"><span class="nav-icon" aria-hidden="true">⚙</span>Update settings</a>
+        </div>
+      </details>
+      <details class="nav-group" open>
+        <summary class="nav-label">Administration</summary>
+        <div class="nav-group-links">
+          {% if request.user.company.admin == request.user %}<a href="/staff/manage/users"><span class="nav-icon" aria-hidden="true">♧</span>Team</a>{% endif %}
+          <a id="menu-profile" href="/staff/manage/profile/myself"><span class="nav-icon" aria-hidden="true">○</span>My profile</a>
+          <a href="/staff/manage/profile/company"><span class="nav-icon" aria-hidden="true">□</span>Company</a>
+          {% if request.user.company.admin == request.user %}<a id="menu-billing" href="/staff/billing"><span class="nav-icon" aria-hidden="true">◷</span>Billing</a>{% endif %}
+        </div>
+      </details>
     </nav>
     <div class="workspace-nav-bottom"><a href="{% public_page_url %}" target="_blank" rel="noopener">View public page <span>↗</span></a><a class="signout" href="/logout">Sign out</a></div>
   </div>
 </aside>
-<div class="workspace-topbar"><span class="workspace-context"><i></i>{{ request.user.company.company_name|default:'Your workspace' }}</span><div><a href="/staff/manage/profile/myself" class="workspace-avatar" aria-label="My profile">{{ request.user.name|first|upper|default:'T' }}</a></div></div>
+{% if not hide_workspace_topbar %}
+<header class="workspace-topbar">
+  <div class="workspace-location">
+    <span>{{ location.group }}</span><span aria-hidden="true">/</span><strong>{{ location.name }}</strong>
+  </div>
+  {% if updates_toolbar %}
+  <form class="workspace-search" method="get" action="{% url 'frontend-staff-index' %}" role="search">
+    <label class="sr-only" for="workspace-search">Search updates</label>
+    <input type="search" id="workspace-search" name="q" value="{{ update_query }}" placeholder="Search updates">
+    {% if update_status %}<input type="hidden" name="status" value="{{ update_status }}">{% endif %}
+    {% if update_order == 'oldest' %}<input type="hidden" name="order" value="oldest">{% endif %}
+    <button type="submit">Search</button>
+  </form>
+  <a class="primary-button" href="{% url 'frontend-create-changelog' %}"><span aria-hidden="true">＋</span> New update</a>
+  {% else %}
+  <a href="{% url 'frontend-profile-form' %}" class="workspace-avatar" aria-label="My profile">{{ request.user.name|first|upper|default:'T' }}</a>
+  {% endif %}
+</header>
+{% endif %}
 {% if messages %}<div class="workspace-messages">{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }}" role="{% if message.level >= 30 %}alert{% else %}status{% endif %}">{{ message }}</div>{% endfor %}</div>{% endif %}

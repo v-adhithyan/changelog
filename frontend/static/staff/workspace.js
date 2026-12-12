@@ -3,13 +3,27 @@ document.addEventListener('DOMContentLoaded', function () {
   var path = window.location.pathname;
   var current = null;
   if (navigation) {
-    navigation.querySelectorAll('nav>a').forEach(function (link) {
+    navigation.querySelectorAll('.nav-group-links > a').forEach(function (link) {
       var target = link.getAttribute('href');
       if (path === target || (target !== '/staff' && path.indexOf(target + '/') === 0)) {
         if (!current || target.length > current.getAttribute('href').length) current = link;
       }
     });
-    if (current) { current.classList.add('active'); current.setAttribute('aria-current', 'page'); }
+    if (!current && /^\/staff\/(edit-changelog|changelog)\//.test(path)) {
+      current = navigation.querySelector('#menu-dashboard');
+    }
+    if (current) {
+      current.classList.add('active');
+      current.setAttribute('aria-current', path === current.getAttribute('href') ? 'page' : 'location');
+    }
+    var desktopToggle = navigation.querySelector('.desktop-nav-toggle');
+    desktopToggle.addEventListener('click', function () {
+      var collapsed = document.body.classList.toggle('workspace-nav-collapsed');
+      var label = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+      desktopToggle.setAttribute('aria-expanded', String(!collapsed));
+      desktopToggle.setAttribute('aria-label', label);
+      desktopToggle.title = label;
+    });
     var toggle = navigation.querySelector('.mobile-nav-toggle');
     toggle.addEventListener('click', function () {
       var expanded = navigation.classList.toggle('is-open');
@@ -40,12 +54,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 });
-// Keep destructive card actions deliberate without changing their existing routes.
+// Ask before following an existing delete route.
 document.addEventListener('click', function (event) {
-  var button = event.target.closest('.listing-button button');
-  if (button && /delete/.test(button.getAttribute('onclick') || '')) {
-    if (!window.confirm('Delete this item? This action cannot be undone.')) {
-      event.preventDefault(); event.stopImmediatePropagation();
-    }
+  var action = event.target.closest('[data-confirm-delete]');
+  if (action && !window.confirm('Delete this item?')) {
+    event.preventDefault();
   }
-}, true);
+});

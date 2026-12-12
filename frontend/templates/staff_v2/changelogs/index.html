@@ -1,41 +1,67 @@
 {% extends "staff_v2/base.html" %}
-{% load static frontend_tags humanize %}
+{% load static frontend_tags %}
 {% block content %}
-{% include 'staff_v2/menu_postlogin.html' %}
-    <section class="section-wrapper listing-page">
-        <div class="container page-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Every update. One place.</h1><p>Keep your customers in the loop, one release at a time.</p></div><a class="glass-primary" href="/staff/create-changelog">＋ New update</a></div>
-        <div class="container"><div class="overview-strip"><div><span>{{ object_list|length }}</span><small>Total updates</small></div><div><span>{{ request.user.company.company_name }}</span><small>Workspace</small></div><a href="{% public_page_url %}" target="_blank" rel="noopener">Open your public page ↗</a></div></div>
-        <div class="container grid-container">
-            <div class="row">
-                {% for changelog in object_list %}
-                <div class="col-12 col-md-6 col-lg-6">
-                    <div class="card listing">
-                        {% if changelog.featured_image %}<img class="update-cover" src="{{ changelog.featured_image.url }}" alt="">{% endif %}
-                        <div class="listing-text Doctorparoma-text"><div class="update-status {% if changelog.published %}is-published{% endif %}">{% if changelog.published %}Published{% else %}Draft{% endif %}</div>
-                            <h3>{{ changelog.title }}</h3><h3><span style="color: white; background-color: {{ changelog.category.color }}; margin: 0;">{{ changelog.category.name }}</span></h3>
-                            <h4>created: {{ changelog.created_at|naturaltime }}</h4>
-                            <p>{{ changelog.content|extract_text_and_truncate }} ..</p>
-                            <div class="listing-button">
-                                <ul>
-                                    <li>
-                                        <button onclick="location.href='/staff/edit-changelog/{{ changelog.id }}'"><img src="{% static 'branding/edit.svg' %}"><span>Edit</span></button>
-                                    </li>
-                                    <li>
-                                        <button onclick="location.href='/staff/changelog/{{ changelog.slug }}'"><img src="{% static 'branding/eye.svg' %}"><span>View</span></button>
-                                    </li>
-                                    <li>
-                                        <button onclick="location.href='/staff/delete-changelog/{{ changelog.id }}'"><img src="{% static 'branding/delete.svg' %}"><span>Delete</span></button>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+{% include 'staff_v2/menu_postlogin.html' with updates_toolbar=True %}
+<main id="main-content" class="section-wrapper updates-page">
+    <div class="container">
+        <header class="update-list-heading">
+            <h1>Updates</h1>
+            <a href="{% public_page_url %}" target="_blank" rel="noopener">Public changelog ↗</a>
+        </header>
+        <form method="get" class="update-filters" aria-label="Filter updates">
+            {% if update_query %}<input type="hidden" name="q" value="{{ update_query }}">{% endif %}
+            <label class="sr-only" for="update-status">Status</label>
+            <select id="update-status" name="status">
+                <option value="">All statuses</option>
+                <option value="draft"{% if update_status == 'draft' %} selected{% endif %}>Drafts</option>
+                <option value="published"{% if update_status == 'published' %} selected{% endif %}>Published</option>
+            </select>
+            <label class="sr-only" for="update-order">Sort order</label>
+            <select id="update-order" name="order">
+                <option value="newest">Newest first</option>
+                <option value="oldest"{% if update_order == 'oldest' %} selected{% endif %}>Oldest first</option>
+            </select>
+            <button class="staff-pill" type="submit">Apply</button>
+            {% if update_query or update_status or update_order == 'oldest' %}<a href="{% url 'frontend-staff-index' %}">Clear</a>{% endif %}
+        </form>
+        <p class="update-count">{{ paginator.count }} update{{ paginator.count|pluralize }}</p>
+        {% for changelog in object_list %}
+        <article class="release-row">
+            <div class="release-row-body">
+                {% include 'shared/category_label.html' with category=changelog.category only %}
+                <h2><a href="{% url 'frontend-view-changelog' changelog.slug %}">{{ changelog.title }}</a></h2>
+                <div class="release-meta">
+                    <span class="release-status{% if changelog.published %} is-published{% endif %}">{% if changelog.published %}Published{% else %}Draft{% endif %}</span>
+                    <time datetime="{{ changelog.created_at|date:'c' }}">{{ changelog.created_at|date:"M j, Y" }}</time>
                 </div>
-                {% empty %}<div class="col-12"><div class="empty-panel"><h2>Your next big announcement starts here.</h2><p>Create your first update and keep your customers in the loop.</p><a class="glass-primary" href="/staff/create-changelog">Create an update</a></div></div>
-                {% endfor %}
-                {% if is_paginated %}<nav class="workspace-pagination" aria-label="Update pages">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next →</a>{% endif %}</nav>{% endif %}
+                <div class="release-actions">
+                    <a class="staff-pill" href="{% url 'frontend-edit-changelog' changelog.id %}"><img src="{% static 'branding/edit.svg' %}" alt="">Edit</a>
+                    <a class="staff-pill" href="{% url 'frontend-view-changelog' changelog.slug %}"><img src="{% static 'branding/eye.svg' %}" alt="">Preview</a>
+                </div>
             </div>
+            <details class="release-more">
+                <summary aria-label="More actions for {{ changelog.title }}">⋯</summary>
+                <a href="{% url 'frontend-delete-changelog' changelog.id %}" data-confirm-delete>Delete update</a>
+            </details>
+        </article>
+        {% empty %}
+        <div class="empty-panel">
+            {% if update_query or update_status %}
+            <h2>No matching updates</h2>
+            <a href="{% url 'frontend-staff-index' %}">Clear filters</a>
+            {% else %}
+            <h2>No updates yet</h2>
+            <a class="primary-button" href="{% url 'frontend-create-changelog' %}">Create an update</a>
+            {% endif %}
         </div>
-    </section>
-
+        {% endfor %}
+        {% if is_paginated %}
+        <nav class="workspace-pagination" aria-label="Update pages">
+            {% if page_obj.has_previous %}<a href="?{{ update_page_parameters }}&amp;page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}
+            <span>Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+            {% if page_obj.has_next %}<a href="?{{ update_page_parameters }}&amp;page={{ page_obj.next_page_number }}">Next →</a>{% endif %}
+        </nav>
+        {% endif %}
+    </div>
+</main>
 {% endblock %}
