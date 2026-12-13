@@ -4,8 +4,8 @@ from v1.widget.models import Embed
 
 
 class WidgetForm(forms.ModelForm):
-    javascript = forms.CharField(widget=forms.Textarea(attrs={"class": "mceNoEditor"}))
-    css = forms.CharField(widget=forms.Textarea(attrs={"class": "mceNoEditor"}))
+    javascript = forms.CharField(required=False, widget=forms.Textarea(attrs={"class": "mceNoEditor"}))
+    css = forms.CharField(required=False, widget=forms.Textarea(attrs={"class": "mceNoEditor"}))
 
     class Meta:
         model = Embed

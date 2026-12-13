@@ -1,36 +1,61 @@
-{% extends "base.html" %}
 {% load static %}
-{% block styles %}
-<link rel="stylesheet" href="{% static 'staff/typography.css' %}">
-<link rel="stylesheet" href="{% static 'staff/design-tokens.css' %}?v=shared-description-1">
-<link rel="stylesheet" href="{% static 'public/widget.css' %}">
-{% endblock %}
-{% block content %}
-{% include 'public/banner.html' %}
-<main class="container page widget-releases">
-    {% for changelog in changelogs|slice:changelog_limit %}
-    <article class="article-preview">
-        <h2>{{ changelog.title }}</h2>
-        <div class="widget-release-meta">
-            {% include 'shared/category_label.html' with category=changelog.category only %}
-            <time datetime="{{ changelog.created_at|date:'c' }}">{{ changelog.created_at|date:"M j, Y" }}</time>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if hide_from_crawlers %}<meta name="robots" content="noindex">{% endif %}
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{% static 'staff/typography.css' %}">
+    <link rel="stylesheet" href="{% static 'staff/design-tokens.css' %}?v=shared-description-1">
+    <link rel="stylesheet" href="{% static 'public/widget.css' %}?v=widget-2">
+    {% if company.publicpage.font %}<link rel="stylesheet" href="{{ company.publicpage.font }}">{% endif %}
+    {% if widget.css %}<style>{{ widget.css|safe }}</style>{% endif %}
+</head>
+<body>
+<div class="widget-shell">
+    {% if not widget.hide_banner %}
+    <header id="c-banner" class="widget-banner banner"{% if banner_color or banner_font_color %} style="{% if banner_color %}--widget-banner-bg: {{ banner_color }};{% endif %}{% if banner_font_color %}--widget-banner-text: {{ banner_font_color }};{% endif %}"{% endif %}>
+        {% if company.settings.company_logo %}
+        <img class="widget-logo" src="{{ company.settings.company_logo }}" alt="">
+        {% endif %}
+        <div>
+            <h1 class="logo-font"><a id="banner-company-link" href="{{ company.website }}" target="_blank" rel="noopener">{{ banner_title }}</a></h1>
+            {% if banner_tagline %}<p id="banner-tag-line">{{ banner_tagline }}</p>{% endif %}
         </div>
-        <div class="widget-release-content">{{ changelog.content|safe }}</div>
-    </article>
-    {% empty %}
-    <p class="widget-empty">No updates published yet.</p>
-    {% endfor %}
-</main>
-<script>
-    {% include 'public/customize-page.js' %}
-</script>
-{{ widget.javascript|safe }}
-<style>
-{{ widget.css }}
-</style>
-<script>
-{% if widget.hide_banner %}
-    document.getElementById('c-banner').style.display = 'none';
+    </header>
+    {% endif %}
+    <main class="page widget-releases" aria-label="Product updates">
+        {% for changelog in changelogs %}
+        <article class="article-preview">
+            <h2>{{ changelog.title }}</h2>
+            <div class="widget-release-meta">
+                {% include 'shared/category_label.html' with category=changelog.category only %}
+                <time datetime="{{ changelog.created_at|date:'c' }}">{{ changelog.created_at|date:"M j, Y" }}</time>
+            </div>
+            {% if changelog.featured_image %}
+            <img class="widget-release-cover" src="{{ changelog.featured_image.url }}" alt="" loading="lazy">
+            {% endif %}
+            <div class="widget-release-content">{{ changelog.content|safe }}</div>
+        </article>
+        {% empty %}
+        <p class="widget-empty">No updates published yet.</p>
+        {% endfor %}
+    </main>
+    {% if plan_features.show_tandora_branding_at_footer %}
+    <footer class="widget-footer">Powered by <a target="_blank" rel="noopener" href="https://tandora.co/">Tandora</a></footer>
+    {% endif %}
+</div>
+{% if company.publicpage.font %}
+{{ company.publicpage.font|json_script:"widget-font-url" }}
+<script src="{% static 'public/widget-font.js' %}"></script>
 {% endif %}
-</script>
-{% endblock %}
+{% if widget_javascript %}
+    {% if '<script' in widget_javascript|lower %}
+        {{ widget_javascript|safe }}
+    {% else %}
+        <script>{{ widget_javascript|safe }}</script>
+    {% endif %}
+{% endif %}
+</body>
+</html>

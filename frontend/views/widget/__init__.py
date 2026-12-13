@@ -11,8 +11,8 @@ from frontend.constants import (WIDGET_DOES_NOT_EXIST,
 from frontend.custom.decorators import is_authenticated
 from frontend.custom.forms import TandoraForm
 from frontend.custom.utils import get_company_from_slug_and_changelog_terminology, get_public_changelog_limit
-from frontend.forms.auth.utils import get_plan_features
 from frontend.forms.widget import WidgetForm
+from frontend.views.app.public_helpers import get_context_and_template_name
 from v1.accounts.models import Company
 from v1.widget.models import Embed
 
@@ -42,19 +42,6 @@ def widget_form(request):
         action = 'edit'
         initial = None
 
-        embed_changed = False
-
-        if not embed.css:
-            embed.css = INITIAL_CSS
-            embed_changed = True
-
-        if not embed.javascript:
-            embed.javascript = INITIAL_JAVASCRIPT
-            embed_changed = True
-
-        if embed_changed:
-            embed.save()
-
         if embed.enabled:
             public_page_url = reverse('frontend-public-widget', kwargs={'company': slugify(company.company_name)})
             extra = f'<i><a target="_blank" style="color:blue;text-decoration:underline;" ' \
@@ -72,20 +59,19 @@ def render_widget(request, company, changelog_terminology):
         widget = company.embed
         if not widget.enabled:
             raise Embed.DoesNotExist
-        changelogs = company.changelog_set.filter(company=company,
-                                                  published=True,
-                                                  deleted=False).order_by('-created_at').select_related()[:10]
+        changelog_limit = int(get_public_changelog_limit(company))
+        changelogs = company.changelog_set.filter(
+            published=True, deleted=False
+        ).order_by('-created_at', '-pk').select_related('category')[:changelog_limit]
 
-        return render(request, 'public/widget.html',
-                      context={
-                          'company': company,
-                          'widget': widget,
-                          'changelogs': changelogs,
-                          'hide_tandora_logo': True,
-                          'page_title': f'{str(company)} widget'.title(),
-                          'plan_features': get_plan_features(company.id, company=company),
-                          'changelog_limit': get_public_changelog_limit(company)
-                      })
+        context, _ = get_context_and_template_name(company)
+        context.update({
+            'widget': widget,
+            'changelogs': changelogs,
+            'page_title': f'{company} widget',
+            'widget_javascript': (widget.javascript or '').strip(),
+        })
+        return render(request, 'public/widget.html', context)
     except (Company.DoesNotExist, Embed.DoesNotExist, IndexError):
         raise Http404
 
