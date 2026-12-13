@@ -33,9 +33,9 @@ def get_context_and_template_name(company, changelog=False):
 
     context.update({
         'banner_title': public_page.banner_title or company.company_name.title(),
-        'banner_tagline': public_page.banner_tag_line or company.changelog_terminology.title(),
+        'public_brand_title': (public_page.banner_title or '').strip() or company.company_name,
+        'banner_tagline': (public_page.banner_tag_line or '').strip(),
         'seo_title': public_page.seo_title or company.company_name.title(),
-        'show_banner_tagline': True,
         'hide_from_crawlers': public_page.hide_from_crawlers,
         **banner_colors,
     })

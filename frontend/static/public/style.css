@@ -31,8 +31,8 @@ header { border-bottom:1px solid var(--line); background:#fff; }
 .blog-details-card .content { padding:32px 0; border-bottom:1px solid var(--line); }.designation h5 { font-size:32px; line-height:1.35; font-weight:600; }.blog-btn { display:flex; align-items:center; gap:20px; }.blog-btn .eye { margin:0; font-size:14px; color:var(--muted); }.eye img { width:20px; margin-right:8px; }
 .blog-details-list .container { max-width:930px; overflow-wrap:anywhere; }.blog-details-list img { height:auto; }.blog-details-list pre { padding:20px; border-radius:10px; background:var(--wash); overflow:auto; }.blog-details-list iframe { max-width:100%; }.blog-details-list table { max-width:100%; }.blog-details-list blockquote { border-left:3px solid var(--brand); padding-left:20px; }
 .public-links { padding-top:48px; padding-bottom:64px; min-height:220px; }.public-links .row { max-width:720px; margin:0 auto 16px!important; }.public-links .btn { border-radius:12px; padding:18px 24px; background:var(--brand); border-color:var(--brand); }.public-links h3,.empty-state { text-align:center; color:var(--muted); font-size:18px; padding:32px 0; }
-footer { margin-top:48px; border-top:1px solid var(--line); }.main-footer { display:flex; align-items:center; justify-content:space-between; padding:32px 0; gap:24px; }.subscribe-btn a { display:inline-block; padding:12px 20px; border:1px solid var(--line); border-radius:9px; font-size:14px; font-weight:500; }.sub-footer { border-top:1px solid var(--line); background:#fafbfe; }.Copyright { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 0; font-size:13px; color:var(--muted); }.Copyright p { margin:0; }.Copyright ul { list-style:none; display:flex; flex-wrap:wrap; gap:16px; padding:0; margin:0; }.Copyright ul a { font-size:12px; }
-@media(max-width:767px) { .header-inner { min-height:84px; }.logo img { height:54px; }.page-banner { padding:40px 0; }.section-gap { padding:32px 0; }.blog-content { padding:24px 0 0; }.main-footer,.Copyright { flex-direction:column; align-items:flex-start; gap:20px; }.blog-details-list { padding-top:24px; }.designation h5 { font-size:25px; }.public-links { padding-top:24px; }.blog-card .content { padding:22px; } }
+footer { margin-top:48px; border-top:1px solid var(--line); }
+@media(max-width:767px) { .header-inner { min-height:84px; }.logo img { height:54px; }.page-banner { padding:40px 0; }.section-gap { padding:32px 0; }.blog-content { padding:24px 0 0; }.blog-details-list { padding-top:24px; }.designation h5 { font-size:25px; }.public-links { padding-top:24px; }.blog-card .content { padding:22px; } }
 
 /* Public releases share the workspace's type hierarchy and framed surfaces. */
 .page-banner {
@@ -145,8 +145,7 @@ footer { margin-top:48px; border-top:1px solid var(--line); }.main-footer { disp
 }
 
 .public-nav a,
-.public-pill,
-.subscribe-btn a {
+.public-pill {
     display: inline-flex;
     align-items: center;
     min-height: var(--ui-control-height);
@@ -156,8 +155,7 @@ footer { margin-top:48px; border-top:1px solid var(--line); }.main-footer { disp
     font-size: 14px;
 }
 
-.public-pill,
-.subscribe-btn a {
+.public-pill {
     border-color: var(--line);
 }
 
@@ -370,7 +368,6 @@ footer { margin-top:48px; border-top:1px solid var(--line); }.main-footer { disp
 }
 
 .public-pill,
-.subscribe-btn a,
 .blog-pagination a.public-pill {
     gap: 8px;
     border: 1px solid #aebff0;
@@ -382,7 +379,6 @@ footer { margin-top:48px; border-top:1px solid var(--line); }.main-footer { disp
 }
 
 .public-pill:hover,
-.subscribe-btn a:hover,
 .blog-pagination a.public-pill:hover {
     background: #dfe8ff;
     border-color: var(--ui-blue);
@@ -407,4 +403,90 @@ footer { margin-top:48px; border-top:1px solid var(--line); }.main-footer { disp
     margin-top: 28px;
     padding-top: 20px;
     border-top: 1px solid var(--line);
+}
+
+.public-brand h1 {
+    margin: 0;
+    font: inherit;
+}
+
+.public-announcement {
+    background-color: var(--public-banner-bg, var(--brand));
+    color: var(--public-banner-text, #fff);
+}
+
+.public-announcement p {
+    width: min(calc(100% - 32px), var(--ui-content-width));
+    margin: 0 auto;
+    padding-block: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.public-announcement-strip {
+    height: 4px;
+}
+
+.public-announcement + .main-wrapper .public-feed {
+    padding-top: 24px;
+}
+
+.public-read-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: var(--ui-blue-hover);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.public-read-link:hover,
+.public-read-link:focus-visible {
+    text-decoration: underline;
+}
+
+.public-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    width: min(calc(100% - 32px), var(--ui-content-width));
+    margin-inline: auto;
+    padding-block: 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.public-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.public-footer-links li + li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.public-footer-links li + li::before {
+    content: "·" / "";
+}
+
+.public-footer a {
+    color: inherit;
+}
+
+.public-footer .public-footer-rss {
+    color: var(--ui-blue-hover);
+    font-weight: 700;
+}
+
+.public-footer-credit {
+    margin: 0;
 }

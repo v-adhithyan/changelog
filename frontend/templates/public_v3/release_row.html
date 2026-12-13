@@ -10,7 +10,7 @@
             <span>{{ release.view_count }} view{{ release.view_count|pluralize }}</span>
         </div>
         <p>{{ release.content|meta_description|truncatechars:150 }}</p>
-        <a class="public-pill" href="{{ release_url }}">Read update <span aria-hidden="true">→</span></a>
+        <a class="public-read-link" href="{{ release_url }}" aria-label="Read {{ release.title }}">Read</a>
     </div>
     {% if release.featured_image %}
     <img class="public-release-thumbnail" src="{{ release.featured_image.url }}" alt="" loading="lazy">

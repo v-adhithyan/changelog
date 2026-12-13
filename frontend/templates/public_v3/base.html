@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="{% static 'public/vendor/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'staff/typography.css' %}">
     <link rel="stylesheet" href="{% static 'staff/design-tokens.css' %}?v=shared-description-1">
-    <link rel="stylesheet" href="{% static 'public/style.css' %}?v=public-headings-1">
+    <link rel="stylesheet" href="{% static 'public/style.css' %}?v=public-footer-1">
 </head>
 
 <body>
@@ -53,7 +53,7 @@
                 {% else %}
                 <img src="{% static 'branding/tandora-mark.png' %}" alt="">
                 {% endif %}
-                <span>{{ company.company_name }}</span>
+                {% block brand_title %}<span>{{ public_brand_title }}</span>{% endblock %}
             </a>
             <nav class="public-nav" aria-label="Company pages">
                 {% url 'frontend-public-index' company=company_name|slugify changelog_terminology=terminology|slugify as public_changelog_url %}
@@ -83,49 +83,34 @@
         </div>
     </div>
 </header>
+{% block announcement_band %}{% endblock %}
 <main id="main-content" class="main-wrapper" tabindex="-1">
     {% block banner %}
     <div class="public-section-heading"{% if banner_color or banner_font_color %} style="{% if banner_color %}--public-banner-bg: {{ banner_color }};{% endif %}{% if banner_font_color %}--public-banner-text: {{ banner_font_color }};{% endif %}"{% endif %}>
         <div class="public-title-row">
             <h1>{% block page_heading %}{{ banner_title }}{% endblock %}</h1>
         </div>
-        {% if show_banner_tagline and banner_tagline %}
-        <p class="management-summary">{{ banner_tagline }}</p>
-        {% endif %}
     </div>
     {% endblock %}
     {% block content %}
     {% endblock %}
 </main>
-<footer>
-    <div class="container">
-        <div class="main-footer">
-            {% if company.settings.company_logo %}
-            <a href="{{ company.website }}" class="logo"><img src="{{ company.settings.company_logo }}" alt="Logo" width="145" height="38"></a>
-            {% else %}
-            <a href="{{ company.website }}" class="logo"><img src="{% static 'branding/tandora-mark.png' %}" alt="Logo"></a>
+<footer class="public-footer">
+    <div class="public-footer-inner">
+        <ul class="public-footer-links" role="list" aria-label="Footer links">
+            <li><a class="public-footer-rss" href="{% url 'public-rss-feed' company=company_name changelog_terminology=terminology %}" target="_blank" rel="noopener">RSS feed</a></li>
+            {% if plan_features.show_tandora_branding_at_footer %}
+            <li><a href="https://facebook.com/tandoraco">Facebook</a></li>
+            <li><a href="https://instagram.com/tandoraco">Instagram</a></li>
+            <li><a href="https://twitter.com/tandoraco">Twitter</a></li>
+            <li><a href="https://github.com/tandoraco">GitHub</a></li>
+            <li><a href="https://linkedin.com/company/tandora">LinkedIn</a></li>
             {% endif %}
-            <div class="subscribe-btn">
-                <a  href="{% url 'public-rss-feed' company=company_name changelog_terminology=terminology%}" target="_blank">Subscribe to RSS Feed</a>
-            </div>
-        </div>
+        </ul>
+        {% if plan_features.show_tandora_branding_at_footer %}
+        <p class="public-footer-credit">Powered by <a href="https://tandora.co/?from={{ company_name|urlencode }}&amp;changelog={{ changelog.title|default:''|urlencode }}">Tandora</a></p>
+        {% endif %}
     </div>
-    {% if plan_features.show_tandora_branding_at_footer %}
-    <div class="sub-footer">
-        <div class="container">
-            <div class="Copyright">
-                <p>Powered by <a href="https://tandora.co/?from={{ company_name }}&changelog={{  changelog.title }}">Tandora</a></p>
-                <ul>
-                    <li><a href="https://facebook.com/tandoraco">Facebook</a></li>
-                    <li><a href="https://instagram.com/tandoraco">Instagram</a></li>
-                    <li><a href="https://twitter.com/tandoraco">Twitter</a></li>
-                    <li><a href="https://github.com/tandoraco">Github</a></li>
-                    <li><a href="https://linkedin.com/company/tandora">Linkedin</a></li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    {% endif %}
 </footer>
 
 <script src="{% static 'public/public.js' %}" defer></script>

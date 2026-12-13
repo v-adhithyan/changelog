@@ -101,7 +101,6 @@ def company_public_index(request, company):
     company_object = get_object_or_404(Company, company_name__iexact=company)
     context, _ = get_context_and_template_name(company_object)
     context.update({
-        'show_banner_tagline': False,
         'all_links': Link.objects.filter(company=company_object).order_by('created_at')
     })
     return render(request, 'public_v3/links.html', context=context)

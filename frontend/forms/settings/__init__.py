@@ -15,3 +15,7 @@ class PublicPageForm(forms.ModelForm):
     class Meta:
         model = apps.get_model('v1', 'PublicPage')
         exclude = ('company', '_settings', 'font', )
+        help_texts = {
+            'banner_title': 'Optional. Replaces the company name in the public header.',
+            'banner_tag_line': 'Optional. Leave blank to show a thin strip in the banner color.',
+        }
