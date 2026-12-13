@@ -12,12 +12,7 @@
             {% else %}
                 {% include 'staff_v2/page_heading.html' with section=location.group heading=title|default:location.name only %}
             {% endif %}
-            {% if form %}
-            <div class="editor-actions">
-                <button type="reset" form="staff-editor-form" class="submit-btn reset-btn">Reset fields</button>
-                <button type="submit" form="staff-editor-form" class="submit-btn">{% if action_name|lower == 'create' %}Create {{ model_name|lower }}{% else %}Save changes{% endif %}</button>
-            </div>
-            {% endif %}
+            {% include 'staff_v2/profile_avatar.html' %}
         </header>
         {% if form.title and form.featured_image %}
         <div class="editor-cover{% if form.instance.featured_image %} has-image{% endif %}">
@@ -33,6 +28,10 @@
                         {% if is_multipart_form %}enctype="multipart/form-data"{% endif %}>
                         {% csrf_token %}
                         {{ form|crispy }}
+                        <div class="theme-button">
+                            <button type="submit" class="submit-btn">{% if action_name|lower == 'create' %}Create {{ model_name|lower }}{% else %}Save changes{% endif %}</button>
+                            <button type="reset" class="submit-btn reset-btn">Reset fields</button>
+                        </div>
                     </form>
                 </div>
                 <div id="extra_actions"></div>

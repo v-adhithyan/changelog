@@ -315,6 +315,12 @@ body.tandora-ui {
     max-width: 590px;
 }
 
+@media (min-width: 1024px) {
+    .workspace-topbar .workspace-search {
+        max-width: none;
+    }
+}
+
 .tandora-ui .workspace-topbar .workspace-search input[type="search"]:not([type="hidden"]) {
     width: 100%;
     min-width: 0;
@@ -715,7 +721,7 @@ body.tandora-ui {
 }
 
 .tandora-ui .workspace-topbar .primary-button,
-.tandora-ui .workspace-topbar .workspace-avatar {
+.tandora-ui :is(.workspace-topbar, .editor-heading) .workspace-avatar {
     margin-left: auto;
     flex: none;
 }
@@ -973,4 +979,10 @@ body.tandora-ui {
     line-height: 1.3;
     letter-spacing: -.02em;
     overflow-wrap: anywhere;
+}
+
+.tandora-ui .editor-heading .editor-actions {
+    align-items: center;
+    justify-content: flex-end;
+    margin-inline-start: auto;
 }

@@ -1,11 +1,12 @@
 {% extends "staff_v2/base.html" %}
-{% load static frontend_tags %}
+{% load static %}
 {% block content %}
 {% include 'staff_v2/menu_postlogin.html' with updates_toolbar=True %}
 <main id="main-content" class="section-wrapper updates-page">
     <div class="container">
         <div class="update-list-heading">
-            <a href="{% public_page_url %}" target="_blank" rel="noopener">Public changelog ↗</a>
+            <p class="management-summary">Manage your drafts and published updates.</p>
+          <a class="primary-button" href="{% url 'frontend-create-changelog' %}"><span aria-hidden="true">＋</span> New update</a>
         </div>
         <form method="get" class="update-filters" aria-label="Filter updates">
             {% if update_query %}<input type="hidden" name="q" value="{{ update_query }}">{% endif %}

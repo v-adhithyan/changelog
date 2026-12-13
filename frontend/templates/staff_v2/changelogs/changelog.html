@@ -5,7 +5,10 @@
     <header class="editor-heading">
         {% url 'frontend-staff-index' as updates_url %}
         {% include 'staff_v2/page_heading.html' with section='Updates' heading='Preview' parent_url=updates_url only %}
-        <a href="{% url 'frontend-edit-changelog' changelog.id %}" class="primary-button">Edit update</a>
+        <div class="editor-actions">
+            <a href="{% url 'frontend-edit-changelog' changelog.id %}" class="primary-button">Edit update</a>
+            {% include 'staff_v2/profile_avatar.html' %}
+        </div>
     </header>
     {% if changelog.featured_image %}
     <div class="editor-cover has-image"><img src="{{ changelog.featured_image.url }}" alt=""></div>

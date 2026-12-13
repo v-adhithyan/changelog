@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!current || target.length > current.getAttribute('href').length) current = link;
       }
     });
-    if (!current && /^\/staff\/(edit-changelog|changelog)\//.test(path)) {
+    if (!current && /^\/staff\/(?:create-changelog$|(?:edit-changelog|changelog)\/)/.test(path)) {
       current = navigation.querySelector('#menu-dashboard');
     }
     if (current) {

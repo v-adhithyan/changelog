@@ -5,6 +5,7 @@
     <header class="editor-heading">
         {% url 'frontend-view-integrations' as integrations_url %}
         {% include 'staff_v2/page_heading.html' with section='Integrations' heading=title parent_url=integrations_url only %}
+        {% include 'staff_v2/profile_avatar.html' %}
     </header>
     <div class="container editor-document">
         <div class="update-preview"><div class="preview-content">{{ embed|safe }}</div></div>

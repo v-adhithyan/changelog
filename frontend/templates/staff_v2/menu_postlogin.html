@@ -13,7 +13,6 @@
         <summary class="nav-label">Publishing</summary>
         <div class="nav-group-links">
           <a id="menu-dashboard" href="/staff"><span class="nav-icon" aria-hidden="true">▦</span>Updates</a>
-          <a id="menu-create-changelog" href="/staff/create-changelog"><span class="nav-icon" aria-hidden="true">＋</span>New update</a>
           <a href="/staff/manage/links"><span class="nav-icon" aria-hidden="true">↗</span>Links</a>
           <a href="/staff/manage/categories"><span class="nav-icon" aria-hidden="true">◈</span>Categories</a>
           <a href="/staff/manage/pinned-changelog"><span class="nav-icon" aria-hidden="true">◇</span>Pinned update</a>
@@ -55,7 +54,6 @@
     {% if update_order == 'oldest' %}<input type="hidden" name="order" value="oldest">{% endif %}
     <button type="submit">Search</button>
   </form>
-  <a class="primary-button" href="{% url 'frontend-create-changelog' %}"><span aria-hidden="true">＋</span> New update</a>
   {% else %}
   {% if request.resolver_match.url_name == 'frontend-view-categories' %}
   <form class="workspace-search" method="get" action="{% url 'frontend-view-categories' %}" role="search" aria-label="Category search">
@@ -64,8 +62,8 @@
     <button type="submit">Search</button>
   </form>
   {% endif %}
-  <a href="{% url 'frontend-profile-form' %}" class="workspace-avatar" aria-label="My profile">{{ request.user.name|first|upper|default:'T' }}</a>
   {% endif %}
+  {% include 'staff_v2/profile_avatar.html' %}
 </header>
 {% endif %}
 {% if messages %}<div class="workspace-messages">{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }}" role="{% if message.level >= 30 %}alert{% else %}status{% endif %}">{{ message }}</div>{% endfor %}</div>{% endif %}
