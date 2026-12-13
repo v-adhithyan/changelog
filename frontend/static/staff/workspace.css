@@ -375,11 +375,32 @@ body.tandora-ui {
     gap: 8px;
 }
 
+.update-select {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.update-select::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 14px;
+    width: 7px;
+    height: 7px;
+    border-inline-end: 2px solid var(--t-ink);
+    border-bottom: 2px solid var(--t-ink);
+    transform: translateY(-2px) rotate(45deg);
+    pointer-events: none;
+}
+
 .tandora-ui .update-filters select {
+    appearance: none;
     width: auto;
-    min-height: 36px;
+    min-height: var(--ui-control-height);
     border-radius: 999px !important;
-    padding: 5px 10px !important;
+    padding-block: 6px !important;
+    padding-inline: 14px 34px !important;
+    cursor: pointer;
 }
 
 .tandora-ui .staff-pill {

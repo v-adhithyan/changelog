@@ -52,6 +52,7 @@
   <form class="workspace-search" method="get" action="{% url 'frontend-staff-index' %}" role="search">
     <label class="sr-only" for="workspace-search">Search updates</label>
     <input type="search" id="workspace-search" name="q" value="{{ update_query }}" placeholder="Search updates">
+    {% if update_category %}<input type="hidden" name="category" value="{{ update_category }}">{% endif %}
     {% if update_status %}<input type="hidden" name="status" value="{{ update_status }}">{% endif %}
     {% if update_order == 'oldest' %}<input type="hidden" name="order" value="oldest">{% endif %}
     <button type="submit">Search</button>

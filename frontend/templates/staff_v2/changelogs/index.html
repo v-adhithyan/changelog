@@ -11,18 +11,31 @@
         <form method="get" class="update-filters" aria-label="Filter updates">
             {% if update_query %}<input type="hidden" name="q" value="{{ update_query }}">{% endif %}
             <label class="sr-only" for="update-status">Status</label>
-            <select id="update-status" name="status">
-                <option value="">All statuses</option>
-                <option value="draft"{% if update_status == 'draft' %} selected{% endif %}>Drafts</option>
-                <option value="published"{% if update_status == 'published' %} selected{% endif %}>Published</option>
-            </select>
+            <span class="update-select">
+                <select id="update-status" name="status">
+                    <option value="">All statuses</option>
+                    <option value="draft"{% if update_status == 'draft' %} selected{% endif %}>Drafts</option>
+                    <option value="published"{% if update_status == 'published' %} selected{% endif %}>Published</option>
+                </select>
+            </span>
+            <label class="sr-only" for="update-category">Category</label>
+            <span class="update-select">
+                <select id="update-category" name="category">
+                    <option value="">All categories</option>
+                    {% for category_id, category_name in update_categories.items %}
+                    <option value="{{ category_id }}"{% if update_category == category_id %} selected{% endif %}>{{ category_name }}</option>
+                    {% endfor %}
+                </select>
+            </span>
             <label class="sr-only" for="update-order">Sort order</label>
-            <select id="update-order" name="order">
-                <option value="newest">Newest first</option>
-                <option value="oldest"{% if update_order == 'oldest' %} selected{% endif %}>Oldest first</option>
-            </select>
+            <span class="update-select">
+                <select id="update-order" name="order">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest"{% if update_order == 'oldest' %} selected{% endif %}>Oldest first</option>
+                </select>
+            </span>
             <button class="staff-pill" type="submit">Apply</button>
-            {% if update_query or update_status or update_order == 'oldest' %}<a href="{% url 'frontend-staff-index' %}">Clear</a>{% endif %}
+            {% if update_query or update_status or update_category or update_order == 'oldest' %}<a href="{% url 'frontend-staff-index' %}">Clear</a>{% endif %}
         </form>
         <p class="update-count">{{ paginator.count }} update{{ paginator.count|pluralize }}</p>
         {% for changelog in object_list %}
@@ -46,7 +59,7 @@
         </article>
         {% empty %}
         <div class="empty-panel">
-            {% if update_query or update_status %}
+            {% if update_query or update_status or update_category %}
             <h2>No matching updates</h2>
             <a href="{% url 'frontend-staff-index' %}">Clear filters</a>
             {% else %}

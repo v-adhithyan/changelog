@@ -9,6 +9,7 @@ from django.db.models import Q
 from django.http import Http404, HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404
 from django.urls import reverse
+from django.utils.functional import cached_property
 from django.utils.http import http_date
 from django.utils.text import slugify
 
@@ -23,6 +24,7 @@ from frontend.forms.auth import UserForm, StaffNewUserForm
 from frontend.views.app.public_helpers import get_context_and_template_name, render_custom_theme
 from v1.accounts.constants import INACTIVE_USER_ADMIN_ERROR
 from v1.accounts.models import Company, User, ForgotPassword
+from v1.categories.models import Category
 from v1.core.models import Changelog
 from v1.links.models import Link
 
@@ -40,11 +42,27 @@ class ChangeLogList(custom_views.TandoraListViewMixin):
             return ['staff_v2/changelogs/index.html']
         return ['app.html']
 
+    @cached_property
+    def category_options(self):
+        return {
+            str(category.pk): category.name
+            for category in Category.objects.filter(
+                company_id=self.request.session['company-id'], deleted=False
+            ).order_by('name', 'pk')
+        }
+
+    @property
+    def selected_category(self):
+        category = self.request.GET.get('category', '')
+        return category if category in self.category_options else ''
+
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
         context['title'] = 'Updates'
         context['update_query'] = self.request.GET.get('q', '').strip()
         context['update_status'] = self.request.GET.get('status', '')
+        context['update_categories'] = self.category_options
+        context['update_category'] = self.selected_category
         context['update_order'] = self.request.GET.get('order', 'newest')
         page_parameters = self.request.GET.copy()
         page_parameters.pop('page', None)
@@ -60,6 +78,8 @@ class ChangeLogList(custom_views.TandoraListViewMixin):
             updates = updates.filter(Q(title__icontains=query) | Q(category__name__icontains=query))
         if status in ('draft', 'published'):
             updates = updates.filter(published=status == 'published')
+        if self.selected_category:
+            updates = updates.filter(category_id=self.selected_category)
         if self.request.GET.get('order') == 'oldest':
             return updates.order_by('created_at', 'pk')
         return updates.order_by('-created_at', '-pk')
