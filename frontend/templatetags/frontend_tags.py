@@ -100,7 +100,7 @@ _STAFF_DETAIL_DESCRIPTIONS = {
     'frontend-edit-category': 'Change how this category is labeled across your updates.',
     'frontend-manage-pinned-changelog': 'Choose a published update to feature at the top of your public changelog.',
     'frontend-manage-changelog-settings': 'Set the content that appears at the end of every public update.',
-    'frontend-manage-widget': 'Enable the embeddable changelog and customize its banner, styles, and scripts.',
+    'frontend-manage-widget': 'Enable the widget and customize its banner, styles, and scripts. Enable the widget to load in your site or where you want it.',
     'frontend-manage-public-page': 'Customize your public changelog banner, logo, page size, and search visibility.',
     'frontend-edit-integrations': 'Configure how this integration connects to your workspace.',
     'frontend-integrations-embed': 'Follow these instructions to connect the integration to your workspace.',

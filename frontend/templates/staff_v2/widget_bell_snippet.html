@@ -1,0 +1,54 @@
+<style>
+  .tandora-widget-bell { position: relative; display: inline-block; }
+  .tandora-widget-bell summary {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    list-style: none; cursor: pointer; border: 1px solid #aebff0;
+    border-radius: 10px; color: #2449bb; background: #edf2ff;
+  }
+  .tandora-widget-bell summary::-webkit-details-marker { display: none; }
+  .tandora-widget-bell summary:focus-visible { outline: 2px solid #315bd6; outline-offset: 3px; }
+  .tandora-widget-bell iframe {
+    display: block; position: absolute; inset-inline-end: 0; top: calc(100% + 8px);
+    transform: translateX(var(--tandora-shift, 0px));
+    z-index: 1000; width: min(380px, calc(100vw - 32px)); height: min(480px, 65vh);
+    border: 1px solid #e4e8ef; border-radius: 12px; background: white;
+    box-shadow: 0 12px 28px #17203326;
+  }
+</style>
+<details class="tandora-widget-bell">
+  <summary aria-label="Product updates">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>
+    </svg>
+  </summary>
+  <iframe data-src="{{ widget_url }}" title="{{ widget_title }}"></iframe>
+</details>
+<script>
+  (function () {
+    const bell = document.currentScript.previousElementSibling;
+    const frame = bell.querySelector('iframe');
+    function positionDropdown() {
+      if (!bell.open) return;
+      frame.style.removeProperty('--tandora-shift');
+      const rect = frame.getBoundingClientRect();
+      const shift = Math.max(8 - rect.left, Math.min(0, window.innerWidth - 8 - rect.right));
+      frame.style.setProperty('--tandora-shift', shift + 'px');
+    }
+    bell.addEventListener('toggle', function () {
+      if (!bell.open) return;
+      if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
+      positionDropdown();
+    });
+    window.addEventListener('resize', positionDropdown);
+    document.addEventListener('click', function (event) {
+      if (bell.open && !bell.contains(event.target)) bell.open = false;
+    });
+    bell.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && bell.open) {
+        bell.open = false;
+        bell.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>

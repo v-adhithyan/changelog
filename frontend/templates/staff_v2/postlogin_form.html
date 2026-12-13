@@ -19,9 +19,9 @@
             {% if form.instance.featured_image %}<img src="{{ form.instance.featured_image.url }}" alt="">{% endif %}
         </div>
         {% endif %}
-        <div class="container editor-document{% if not location.is_update_editor %} settings-document{% endif %}">
+        <div class="container editor-document{% if not location.is_update_editor %} settings-document{% endif %}{% if request.resolver_match.url_name == 'frontend-manage-widget' %} widget-settings-layout{% endif %}">
             {% if form %}
-            {% if extra %}<div class="editor-notice">{{ extra|safe }}</div>{% endif %}
+            {% if extra and request.resolver_match.url_name != 'frontend-manage-widget' %}<div class="editor-notice">{{ extra|safe }}</div>{% endif %}
             <div class="signin-form">
                 {% if location.description %}<p class="management-summary editor-summary">{{ location.description }}</p>{% endif %}
                 <div class="account-content">
@@ -38,6 +38,7 @@
                 <div id="extra_actions"></div>
                 <div id="notification_toast"></div>
             </div>
+            {% if extra and request.resolver_match.url_name == 'frontend-manage-widget' %}<div class="editor-notice">{{ extra|safe }}</div>{% endif %}
             {% else %}
                 {% if location.description %}<p class="management-summary editor-summary">{{ location.description }}</p>{% endif %}
                 {% if extra %}<div class="editor-notice">{{ extra|safe }}</div>{% endif %}

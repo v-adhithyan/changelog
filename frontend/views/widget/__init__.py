@@ -1,5 +1,6 @@
 from django.http import Http404
 from django.shortcuts import render
+from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils.text import slugify
 from django.views.decorators.clickjacking import xframe_options_exempt
@@ -22,8 +23,6 @@ INITIAL_CSS = '{}'
 
 @is_authenticated
 def widget_form(request):
-    extra = None
-
     company = request.user.company
     try:
         embed = company.embed
@@ -42,10 +41,15 @@ def widget_form(request):
         action = 'edit'
         initial = None
 
-        if embed.enabled:
-            public_page_url = reverse('frontend-public-widget', kwargs={'company': slugify(company.company_name)})
-            extra = f'<i><a target="_blank" style="color:blue;text-decoration:underline;" ' \
-                    f'href="{public_page_url}">Click here</a> to view widget.</i>'
+    widget_path = reverse('frontend-public-widget', kwargs={'company': slugify(company.company_name)})
+    embed_context = {
+        'widget_url': request.build_absolute_uri(widget_path),
+        'widget_title': f'{company.company_name} product updates',
+        'widget_enabled': embed is not None and embed.enabled,
+    }
+    if embed_context['widget_enabled']:
+        embed_context['bell_snippet'] = render_to_string('staff_v2/widget_bell_snippet.html', embed_context)
+    extra = render_to_string('staff_v2/widget_embed_code.html', embed_context)
 
     return TandoraForm(Embed, WidgetForm, action, 'staff_v2/postlogin_form.html',
                        reverse('frontend-manage-widget'), initial=initial) \

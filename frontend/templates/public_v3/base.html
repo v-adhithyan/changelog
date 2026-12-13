@@ -34,7 +34,7 @@
     <meta name="description" content="Recent updates, announcements, release notes, improvements, changelogs from {{ company_name|title }}">
     {% endif %}
     <meta name=twitter:card content=summary_large_image>
-    <link href="{% static 'branding/tandora-logo.png' %}" rel="shortcut icon" type="image/x-icon" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'branding/tandora-favicon.png' %}">
     <link rel="stylesheet" href="{% static 'public/vendor/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'staff/typography.css' %}">
     <link rel="stylesheet" href="{% static 'staff/design-tokens.css' %}?v=shared-description-1">
@@ -51,7 +51,7 @@
                 {% if company.settings.company_logo %}
                 <img src="{{ company.settings.company_logo }}" alt="">
                 {% else %}
-                <img src="{% static 'branding/tandora-logo.png' %}" alt="">
+                <img src="{% static 'branding/tandora-mark.png' %}" alt="">
                 {% endif %}
                 <span>{{ company.company_name }}</span>
             </a>
@@ -103,7 +103,7 @@
             {% if company.settings.company_logo %}
             <a href="{{ company.website }}" class="logo"><img src="{{ company.settings.company_logo }}" alt="Logo" width="145" height="38"></a>
             {% else %}
-            <a href="{{ company.website }}" class="logo"><img src="{% static 'branding/tandora-logo.png' %}" alt="Logo"></a>
+            <a href="{{ company.website }}" class="logo"><img src="{% static 'branding/tandora-mark.png' %}" alt="Logo"></a>
             {% endif %}
             <div class="subscribe-btn">
                 <a  href="{% url 'public-rss-feed' company=company_name changelog_terminology=terminology%}" target="_blank">Subscribe to RSS Feed</a>

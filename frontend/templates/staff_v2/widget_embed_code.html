@@ -1,0 +1,44 @@
+<section class="widget-embed-code" aria-labelledby="widget-embed-heading">
+    <h2 id="widget-embed-heading">Embed code</h2>
+    {% if widget_enabled %}
+    <p>Paste this HTML where you want the widget to appear.</p>
+    <div class="widget-snippet">
+        <div class="widget-embed-heading">
+            <div class="widget-snippet-title">
+                <h3 id="widget-inline-heading">Inline widget</h3>
+                <span class="widget-tooltip">
+                    <button type="button" class="widget-tooltip-trigger" aria-label="About inline widget" aria-describedby="widget-inline-help">?</button>
+                    <span id="widget-inline-help" class="widget-tooltip-text" role="tooltip">Shows the widget directly on your page wherever you paste the code.</span>
+                </span>
+            </div>
+            <button class="staff-pill" type="button" data-copy-widget-code="widget-embed-snippet">Copy code</button>
+        </div>
+        <textarea id="widget-embed-snippet" aria-labelledby="widget-inline-heading" data-code-mode="htmlmixed" readonly rows="6" spellcheck="false">&lt;iframe
+  src="{{ widget_url }}"
+  title="{{ widget_title|escape|force_escape }}"
+  loading="lazy"
+  width="100%"
+  height="480"
+  style="display: block; border: 0; border-radius: 12px;"
+&gt;&lt;/iframe&gt;</textarea>
+        <p class="widget-copy-status" role="status"></p>
+    </div>
+    <div class="widget-snippet">
+        <div class="widget-embed-heading">
+            <div class="widget-snippet-title">
+                <h3 id="widget-bell-heading">Bell dropdown</h3>
+                <span class="widget-tooltip">
+                    <button type="button" class="widget-tooltip-trigger" aria-label="About bell dropdown" aria-describedby="widget-bell-help">?</button>
+                    <span id="widget-bell-help" class="widget-tooltip-text" role="tooltip">Shows a bell that visitors click to open the widget in a dropdown.</span>
+                </span>
+            </div>
+            <button class="staff-pill" type="button" data-copy-widget-code="widget-bell-snippet">Copy code</button>
+        </div>
+        <textarea id="widget-bell-snippet" aria-labelledby="widget-bell-heading" data-code-mode="htmlmixed" readonly rows="8" spellcheck="false">{{ bell_snippet|force_escape }}</textarea>
+        <p class="widget-copy-status" role="status"></p>
+    </div>
+    <a href="{{ widget_url }}" target="_blank" rel="noopener">Preview widget ↗</a>
+    {% else %}
+    <p>Enable and save the widget to show its embed code.</p>
+    {% endif %}
+</section>

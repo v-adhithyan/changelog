@@ -2,7 +2,7 @@
 {% load frontend_tags %}
 {% staff_location as location %}
 <aside class="workspace-nav" aria-label="Workspace navigation">
-  <a class="workspace-brand" href="/staff" aria-label="{{ request.user.company.company_name|default:'Tandora' }} workspace"><img src="{% static 'branding/tandora-logo.png' %}" alt=""><span>{{ request.user.company.company_name|default:"Tandora" }}</span></a>
+  <a class="workspace-brand" href="/staff" aria-label="{{ request.user.company.company_name|default:'Tandora' }} workspace"><img src="{% static 'branding/tandora-mark.png' %}" alt=""><span>{{ request.user.company.company_name|default:"Tandora" }}</span></a>
   <button class="desktop-nav-toggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true" aria-controls="workspace-navigation">
     <span aria-hidden="true">‹</span>
   </button>

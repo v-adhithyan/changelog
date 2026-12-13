@@ -61,3 +61,63 @@ document.addEventListener('click', function (event) {
     event.preventDefault();
   }
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+  var editors = new Map();
+  if (window.CodeMirror) {
+    document.querySelectorAll('[data-code-mode]').forEach(function (field) {
+      var editor = window.CodeMirror.fromTextArea(field, {
+        mode: field.dataset.codeMode,
+        lineNumbers: true,
+        lineWrapping: true,
+        readOnly: field.readOnly,
+        screenReaderLabel: field.getAttribute('aria-labelledby')
+          ? document.getElementById(field.getAttribute('aria-labelledby')).textContent
+          : field.labels[0].textContent.trim()
+      });
+      editors.set(field, editor);
+    });
+  }
+
+  document.querySelectorAll('[data-copy-widget-code]').forEach(function (button) {
+    var snippet = document.getElementById(button.dataset.copyWidgetCode);
+    var status = button.closest('.widget-snippet').querySelector('.widget-copy-status');
+    var editor = editors.get(snippet);
+    var copyLabel = button.textContent;
+    var resetTimer;
+
+    function selectCode() {
+      if (editor) {
+        editor.focus();
+        editor.execCommand('selectAll');
+      } else {
+        snippet.focus();
+        snippet.select();
+      }
+    }
+
+    button.addEventListener('click', async function () {
+      window.clearTimeout(resetTimer);
+      button.textContent = copyLabel;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(snippet.value);
+        } else {
+          selectCode();
+          if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+          button.focus();
+        }
+        button.textContent = 'Copied';
+        status.textContent = 'Embed code copied.';
+        resetTimer = window.setTimeout(function () {
+          button.textContent = copyLabel;
+          status.textContent = '';
+        }, 1600);
+      } catch (error) {
+        selectCode();
+        status.textContent = 'Code selected. Use your keyboard to copy it.';
+      }
+    });
+  });
+});

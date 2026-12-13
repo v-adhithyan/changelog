@@ -20,7 +20,7 @@
     {% else %}
     <title>Tandora</title>
     {% endif %}
-    <link href="{% static 'branding/tandora-logo.png' %}" rel="shortcut icon" type="image/x-icon"/>
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'branding/tandora-favicon.png' %}">
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.3/css/fontawesome.min.css"
           crossorigin="anonymous">
@@ -30,8 +30,16 @@
     <link rel="stylesheet" href="{% static 'css/custom.css' %}">
     <link rel="stylesheet" href="{% static 'staff/typography.css' %}">
     <link rel="stylesheet" href="{% static 'staff/design-tokens.css' %}?v=shared-description-1">
-    <link rel="stylesheet" href="{% static 'staff/workspace.css' %}?v=staff-detail-descriptions-1">
-    <script src="{% static 'staff/workspace.js' %}?v=staff-descriptions-3" defer></script>
+    <link rel="stylesheet" href="{% static 'staff/workspace.css' %}?v=staff-widget-embed-4">
+    {% if request.resolver_match.url_name == 'frontend-manage-widget' %}
+    <link rel="stylesheet" href="{% static 'staff/vendor/codemirror/codemirror.min.css' %}">
+    <script src="{% static 'staff/vendor/codemirror/codemirror.min.js' %}" defer></script>
+    <script src="{% static 'staff/vendor/codemirror/xml.min.js' %}" defer></script>
+    <script src="{% static 'staff/vendor/codemirror/javascript.min.js' %}" defer></script>
+    <script src="{% static 'staff/vendor/codemirror/css.min.js' %}" defer></script>
+    <script src="{% static 'staff/vendor/codemirror/htmlmixed.min.js' %}" defer></script>
+    {% endif %}
+    <script src="{% static 'staff/workspace.js' %}?v=staff-widget-embed-3" defer></script>
     <script src="{% static 'staff/description.js' %}" defer></script>
 </head>
 <body class="tandora-ui">

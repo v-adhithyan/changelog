@@ -984,3 +984,128 @@ body.tandora-ui {
     margin: 0 0 20px;
     font-size: clamp(17px, 1.7vw, 22px);
 }
+
+.widget-embed-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.tandora-ui .widget-embed-code textarea {
+    background: var(--t-canvas) !important;
+    font-family: ui-monospace, monospace !important;
+    min-height: 150px;
+}
+
+.widget-copy-status {
+    margin: 6px 0;
+}
+
+.widget-copy-status:empty {
+    display: none;
+}
+
+.widget-settings-layout {
+    display: grid;
+    align-items: start;
+    gap: 24px;
+}
+
+.widget-settings-layout > * {
+    min-width: 0;
+}
+
+.tandora-ui .widget-settings-layout > .editor-notice {
+    margin: 0;
+}
+
+@media (min-width: 1050px) {
+    .tandora-ui .staff-editor > .widget-settings-layout {
+        width: min(calc(100% - 48px), 1160px);
+        max-width: none;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+}
+
+.widget-embed-code > h2 {
+    margin: 0;
+    color: var(--t-ink);
+    font: 700 19px/1.3 "Zoho Puvi", system-ui, sans-serif;
+}
+
+.widget-snippet {
+    margin-bottom: 18px;
+}
+
+.widget-embed-heading h3 {
+    margin: 0;
+    color: var(--t-ink);
+    font: 600 14px/1.3 "Zoho Puvi", system-ui, sans-serif;
+}
+
+.widget-settings-layout .CodeMirror {
+    height: 180px;
+    margin-top: 6px;
+    border: 1px solid var(--t-line);
+    border-radius: 8px;
+    background: var(--t-canvas);
+    color: var(--t-ink);
+    font: 13px/1.55 ui-monospace, monospace;
+}
+
+.widget-settings-layout .CodeMirror-gutters {
+    background: var(--t-canvas);
+}
+
+.widget-settings-layout .CodeMirror-focused {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: 1px;
+}
+
+.widget-snippet-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.widget-tooltip {
+    position: relative;
+    display: inline-flex;
+}
+
+.tandora-ui .widget-tooltip-trigger {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid #aebff0;
+    border-radius: 50%;
+    background: #edf2ff;
+    color: var(--t-blue-dark);
+    font: 600 12px/1 "Zoho Puvi", system-ui, sans-serif;
+    cursor: help;
+}
+
+.widget-tooltip-text {
+    position: absolute;
+    z-index: 5;
+    inset-inline-start: -20px;
+    top: calc(100% + 6px);
+    width: 185px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--t-ink);
+    color: white;
+    font-size: 12px;
+    line-height: 1.4;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.widget-tooltip:hover .widget-tooltip-text,
+.widget-tooltip:focus-within .widget-tooltip-text {
+    opacity: 1;
+}
