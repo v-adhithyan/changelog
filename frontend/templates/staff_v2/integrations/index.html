@@ -1,5 +1,5 @@
 {% extends "staff_v2/management_list.html" %}
-{% load frontend_tags %}
+{% load frontend_tags static %}
 {% block list_heading %}Integrations{% endblock %}
 {% block list_summary %}Connect Tandora to the tools your team uses.{% endblock %}
 {% block list_rows %}
@@ -8,7 +8,7 @@
     <div class="release-row-body">
         <h2>{{ integration|title }}</h2>
         <div class="management-description">{{ 'description'|get_integration_meta:integration|ul_list|safe }}</div>
-        <div class="release-actions"><a class="staff-pill" href="{% url 'frontend-edit-integrations' integration %}">Configure</a></div>
+        <div class="release-actions"><a class="staff-pill" href="{% url 'frontend-edit-integrations' integration %}"><img src="{% static 'branding/settings.svg' %}" alt="">Configure</a></div>
     </div>
 </article>
 {% empty %}
