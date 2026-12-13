@@ -979,3 +979,8 @@ body.tandora-ui {
     justify-content: flex-end;
     margin-inline-start: auto;
 }
+
+.tandora-ui .editor-document .editor-summary {
+    margin: 0 0 20px;
+    font-size: clamp(17px, 1.7vw, 22px);
+}

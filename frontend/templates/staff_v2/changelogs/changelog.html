@@ -1,5 +1,7 @@
 {% extends "staff_v2/base.html" %}
+{% load frontend_tags %}
 {% block content %}
+{% staff_location as location %}
 {% include 'staff_v2/menu_postlogin.html' with hide_workspace_topbar=True %}
 <main id="main-content" class="section-wrapper staff-editor release-preview-page">
     <header class="editor-heading">
@@ -18,6 +20,7 @@
             <div class="preview-content">
                 <header class="preview-document-heading">
                     <h2>{{ changelog.title }}</h2>
+                    {% if location.description %}<p class="management-summary editor-summary">{{ location.description }}</p>{% endif %}
                     <p>{{ changelog.created_at|date:"M j, Y" }} · {{ changelog.view_count }} view{{ changelog.view_count|pluralize }}</p>
                     {% include 'shared/category_label.html' with category=changelog.category only %}
                 </header>

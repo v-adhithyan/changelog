@@ -1,5 +1,7 @@
 {% extends "staff_v2/base.html" %}
+{% load frontend_tags %}
 {% block content %}
+{% staff_location as location %}
 {% include 'staff_v2/menu_postlogin.html' with hide_workspace_topbar=True %}
 <main id="main-content" class="section-wrapper staff-editor">
     <header class="editor-heading">
@@ -8,7 +10,12 @@
         {% include 'staff_v2/profile_avatar.html' %}
     </header>
     <div class="container editor-document">
-        <div class="update-preview"><div class="preview-content">{{ embed|safe }}</div></div>
+        <div class="update-preview">
+            <div class="preview-content">
+                {% if location.description %}<p class="management-summary editor-summary">{{ location.description }}</p>{% endif %}
+                {{ embed|safe }}
+            </div>
+        </div>
     </div>
 </main>
 {% endblock %}

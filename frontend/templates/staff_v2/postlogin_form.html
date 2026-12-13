@@ -20,9 +20,10 @@
         </div>
         {% endif %}
         <div class="container editor-document{% if not location.is_update_editor %} settings-document{% endif %}">
-            {% if extra %}<div class="editor-notice">{{ extra|safe }}</div>{% endif %}
             {% if form %}
+            {% if extra %}<div class="editor-notice">{{ extra|safe }}</div>{% endif %}
             <div class="signin-form">
+                {% if location.description %}<p class="management-summary editor-summary">{{ location.description }}</p>{% endif %}
                 <div class="account-content">
                     <form id="staff-editor-form" class="form" method="post" action=""
                         {% if is_multipart_form %}enctype="multipart/form-data"{% endif %}>
@@ -37,6 +38,9 @@
                 <div id="extra_actions"></div>
                 <div id="notification_toast"></div>
             </div>
+            {% else %}
+                {% if location.description %}<p class="management-summary editor-summary">{{ location.description }}</p>{% endif %}
+                {% if extra %}<div class="editor-notice">{{ extra|safe }}</div>{% endif %}
             {% endif %}
         </div>
     </main>

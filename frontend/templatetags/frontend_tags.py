@@ -90,6 +90,27 @@ _STAFF_SECTIONS = {
 }
 
 
+_STAFF_DETAIL_DESCRIPTIONS = {
+    'frontend-create-changelog': 'Write a release note and choose whether to publish it or keep it as a draft.',
+    'frontend-edit-changelog': 'Revise this update, change its category, or adjust its publishing status.',
+    'frontend-view-changelog': 'Review the release content before sharing it with customers.',
+    'frontend-create-link': 'Add a destination to your company’s public links page.',
+    'frontend-edit-link': 'Change the label or destination of this public link.',
+    'frontend-create-category': 'Give related updates a shared label and color.',
+    'frontend-edit-category': 'Change how this category is labeled across your updates.',
+    'frontend-manage-pinned-changelog': 'Choose a published update to feature at the top of your public changelog.',
+    'frontend-manage-changelog-settings': 'Set the content that appears at the end of every public update.',
+    'frontend-manage-widget': 'Enable the embeddable changelog and customize its banner, styles, and scripts.',
+    'frontend-manage-public-page': 'Customize your public changelog banner, logo, page size, and search visibility.',
+    'frontend-edit-integrations': 'Configure how this integration connects to your workspace.',
+    'frontend-integrations-embed': 'Follow these instructions to connect the integration to your workspace.',
+    'frontend-create-user': 'Give a team member access to this workspace.',
+    'frontend-edit-user': 'Update this team member’s account details.',
+    'frontend-profile-form': 'Update your personal account details.',
+    'frontend-company-form': 'Manage your company details and workspace identity.',
+}
+
+
 @register.simple_tag(takes_context=True)
 def staff_location(context):
     from django.urls import reverse
@@ -99,6 +120,7 @@ def staff_location(context):
     group, name, parent = _STAFF_SECTIONS.get(route, ('Workspace', 'Tandora', None))
     return {
         'group': group,
+        'description': _STAFF_DETAIL_DESCRIPTIONS.get(route),
         'name': name,
         'parent_url': reverse(parent) if parent and parent != route else '',
         'is_update_editor': route in ('frontend-create-changelog', 'frontend-edit-changelog'),
