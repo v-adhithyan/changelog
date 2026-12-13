@@ -285,7 +285,10 @@ def reset_password(request, id):
 
 def company_sitemap(request, company_name):
     company_name = unquote(company_name.replace('-', ' ')).lower()
-    company = get_object_or_404(Company, company_name__iexact=company_name, custom_sitemap=True)
+    company = get_object_or_404(
+        Company, company_name__iexact=company_name, custom_sitemap=True,
+        publicpage__hide_from_crawlers=False,
+    )
     changelogs = Changelog.objects.filter(company=company, published=True, deleted=False). \
         order_by('-created_at')
 

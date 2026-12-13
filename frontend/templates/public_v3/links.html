@@ -1,6 +1,7 @@
 {% extends "public_v3/base.html" %}
 {% load static %}
 {% load humanize %}
+{% block page_heading %}Links{% endblock %}
 {% block content %}
 <script>
     function trackClick(id) {
@@ -10,7 +11,6 @@
     }
 </script>
 <div class="container public-links">
-    <h2>Links</h2>
     {% for link in all_links %}
     <a class="public-link-row" href="{{ link.url }}" onclick="trackClick({{ link.id }});" target="_blank" rel="noopener">
         <span>{{ link.title }}</span><span aria-hidden="true">↗</span>

@@ -1,3 +1,4 @@
+import re
 from html import unescape
 
 from django.http import HttpResponse
@@ -20,20 +21,24 @@ def get_context_and_template_name(company, changelog=False):
 
     context.update({'plan_features': get_plan_features(company.id, company=company)})
     try:
-        banner_title = company.publicpage.banner_title or company.company_name.title()
-        banner_tagline = company.publicpage.banner_tag_line or company.changelog_terminology.title()
-        seo_title = company.publicpage.seo_title or company.company_name.title()
-        context.update({
-            'banner_title': banner_title,
-            'banner_tagline': banner_tagline,
-            'seo_title': seo_title
-        })
+        public_page = company.publicpage
     except PublicPage.DoesNotExist:
-        context.update({
-            'banner_title': company.company_name.title(),
-            'banner_tagline': company.changelog_terminology.title(),
-            'seo_title': company.company_name.title()
-        })
+        public_page = PublicPage()
+
+    banner_colors = {}
+    for field in ('banner_color', 'banner_font_color'):
+        color = getattr(public_page, field)
+        if isinstance(color, str) and re.fullmatch(r'#[0-9a-fA-F]{6}', color):
+            banner_colors[field] = color
+
+    context.update({
+        'banner_title': public_page.banner_title or company.company_name.title(),
+        'banner_tagline': public_page.banner_tag_line or company.changelog_terminology.title(),
+        'seo_title': public_page.seo_title or company.company_name.title(),
+        'show_banner_tagline': True,
+        'hide_from_crawlers': public_page.hide_from_crawlers,
+        **banner_colors,
+    })
 
     if changelog:
         try:
@@ -101,6 +106,9 @@ def render_custom_theme(company, context, request):
     theme_meta = company.theme_meta(return_fields=False)
 
     if theme_meta['theme_type'] == 'default' or theme_meta['theme_type'] == 'file':
-        return render(request, theme_meta['theme'], context)
+        response = render(request, theme_meta['theme'], context)
     else:
-        return render_html_from_string(request, theme_meta['theme'], context)
+        response = render_html_from_string(request, theme_meta['theme'], context)
+    if context.get('hide_from_crawlers'):
+        response['X-Robots-Tag'] = 'noindex'
+    return response

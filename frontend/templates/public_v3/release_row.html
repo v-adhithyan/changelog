@@ -1,0 +1,18 @@
+{% load static frontend_tags %}
+{% url 'frontend-view-changelog-as-public' company=company_name|slugify changelog_terminology=terminology|slugify slug=release.slug as release_url %}
+<article class="public-release-row{% if is_pinned %} is-pinned{% endif %}">
+    <div class="public-release-row-body">
+        {% if is_pinned %}<div class="public-pin-label">Pinned</div>{% endif %}
+        <h2><a href="{{ release_url }}">{{ release.title }}</a></h2>
+        <div class="public-release-meta">
+            {% include 'shared/category_label.html' with category=release.category only %}
+            <time datetime="{{ release.created_at|date:'c' }}">{{ release.created_at|date:"M j, Y" }}</time>
+            <span>{{ release.view_count }} view{{ release.view_count|pluralize }}</span>
+        </div>
+        <p>{{ release.content|meta_description|truncatechars:150 }}</p>
+        <a class="public-pill" href="{{ release_url }}">Read update <span aria-hidden="true">→</span></a>
+    </div>
+    {% if release.featured_image %}
+    <img class="public-release-thumbnail" src="{{ release.featured_image.url }}" alt="" loading="lazy">
+    {% endif %}
+</article>

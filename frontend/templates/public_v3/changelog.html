@@ -4,9 +4,10 @@
 {% block banner %}{% endblock %}
 {% block content %}
 <article class="public-release">
-    <a class="public-pill" href="{% url 'frontend-public-index' company=company_name|slugify changelog_terminology=terminology|slugify %}">← All updates</a>
     <header class="public-release-heading">
-        <h1>{{ changelog.title }}</h1>
+        <div class="public-title-row">
+            <h1>{{ changelog.title }}</h1>
+        </div>
         <div class="public-release-meta">
             {% include 'shared/category_label.html' with category=changelog.category only %}
             <time datetime="{{ changelog.created_at|date:'c' }}">{{ changelog.created_at|date:"M j, Y" }}</time>
@@ -19,6 +20,9 @@
     <div class="release-prose">
         {{ changelog.content|safe }}
         {{ changelog_settings.auto_append_content|safe }}
+    </div>
+    <div class="public-release-return">
+        <a class="public-pill" href="{% url 'frontend-public-index' company=company_name|slugify changelog_terminology=terminology|slugify %}">← All updates</a>
     </div>
 </article>
 <script defer>

@@ -23,7 +23,9 @@ class CustomSiteMap(Sitemap):
     priority = 1
 
     def items(self):
-        return (apps.get_model('v1', 'Company')).objects.filter(custom_sitemap=True).values_list('company_name')
+        return (apps.get_model('v1', 'Company')).objects.filter(
+            custom_sitemap=True, publicpage__hide_from_crawlers=False
+        ).values_list('company_name')
 
     def location(self, obj):
         return reverse('company-specific-sitemap', kwargs={
