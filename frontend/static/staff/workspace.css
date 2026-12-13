@@ -739,8 +739,32 @@ body.tandora-ui {
 .management-summary {
     margin: 6px 0 0;
     color: var(--t-muted);
-    font: inherit;
-    font-size: 14px;
+    font-family: inherit;
+    font-size: clamp(17px, 1.7vw, 22px);
+    font-weight: 500;
+    letter-spacing: -.02em;
+    line-height: 1.45;
+}
+
+.management-summary.is-typing {
+    display: grid;
+}
+
+.management-summary.is-typing > span {
+    grid-area: 1 / 1;
+}
+
+.summary-original {
+    opacity: 0;
+}
+
+.summary-reveal::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: .9em;
+    margin-inline-start: 3px;
+    background: var(--t-blue);
 }
 
 .tandora-ui .settings-document .form-group + .form-group {
