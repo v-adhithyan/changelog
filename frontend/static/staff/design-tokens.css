@@ -15,19 +15,12 @@
 .category-label {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
     padding: 2px 9px;
     border: 1px solid var(--ui-line);
     border-radius: 999px;
-    color: var(--ui-muted);
+    background: var(--category-bg, var(--ui-canvas));
+    color: var(--category-text, var(--ui-muted));
     font-size: 12px;
     line-height: 1.6;
     overflow-wrap: anywhere;
-}
-
-.category-dot {
-    flex: none;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
 }

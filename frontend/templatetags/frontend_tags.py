@@ -1,3 +1,4 @@
+import re
 from html.parser import HTMLParser
 
 from django import template
@@ -102,3 +103,22 @@ def staff_location(context):
         'parent_url': reverse(parent) if parent and parent != route else '',
         'is_update_editor': route in ('frontend-create-changelog', 'frontend-edit-changelog'),
     }
+
+@register.simple_tag
+def category_pill_colors(color):
+    """Use the more readable of black and white for a valid category color."""
+    if not isinstance(color, str) or not re.fullmatch(r'#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?', color):
+        return None
+
+    channels = color[1:]
+    if len(channels) == 3:
+        channels = ''.join(channel * 2 for channel in channels)
+    rgb = [int(channels[index:index + 2], 16) / 255 for index in (0, 2, 4)]
+    linear_rgb = [
+        value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+        for value in rgb
+    ]
+    luminance = sum(weight * value for weight, value in zip((0.2126, 0.7152, 0.0722), linear_rgb))
+    black_contrast = (luminance + 0.05) / 0.05
+    white_contrast = 1.05 / (luminance + 0.05)
+    return {'background': color, 'text': '#000' if black_contrast >= white_contrast else '#fff'}

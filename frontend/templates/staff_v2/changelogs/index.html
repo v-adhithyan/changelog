@@ -41,10 +41,10 @@
         {% for changelog in object_list %}
         <article class="release-row">
             <div class="release-row-body">
-                {% include 'shared/category_label.html' with category=changelog.category only %}
                 <h2><a href="{% url 'frontend-view-changelog' changelog.slug %}">{{ changelog.title }}</a></h2>
                 <div class="release-meta">
                     <span class="release-status{% if changelog.published %} is-published{% endif %}">{% if changelog.published %}Published{% else %}Draft{% endif %}</span>
+                    {% include 'shared/category_label.html' with category=changelog.category only %}
                     <time datetime="{{ changelog.created_at|date:'c' }}">{{ changelog.created_at|date:"M j, Y" }}</time>
                 </div>
                 <div class="release-actions">
