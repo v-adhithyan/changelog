@@ -34,7 +34,7 @@
                     <option value="oldest"{% if update_order == 'oldest' %} selected{% endif %}>Oldest first</option>
                 </select>
             </span>
-            <button class="staff-pill" type="submit">Apply</button>
+            <button class="staff-pill is-primary" type="submit">Apply</button>
             {% if update_query or update_status or update_category or update_order == 'oldest' %}<a href="{% url 'frontend-staff-index' %}">Clear</a>{% endif %}
         </form>
         <p class="update-count">{{ paginator.count }} update{{ paginator.count|pluralize }}</p>

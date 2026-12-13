@@ -406,19 +406,39 @@ body.tandora-ui {
 .tandora-ui .staff-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    min-height: 35px;
-    padding: 6px 13px;
-    border: 1px solid var(--t-line);
-    border-radius: 999px;
-    background: var(--t-surface);
-    color: var(--t-ink);
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--ui-control-height);
+    padding: 8px 15px;
+    border: 1px solid #aebff0;
+    border-radius: 8px;
+    background: #edf2ff;
+    color: var(--t-blue-dark);
     font: inherit;
     font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
     cursor: pointer;
 }
 
-.tandora-ui .staff-pill:hover,
+.tandora-ui .staff-pill:hover {
+    background: #dfe8ff;
+    border-color: var(--t-blue);
+    color: var(--t-blue-dark);
+    text-decoration: none;
+}
+
+.tandora-ui .staff-pill.is-primary {
+    background: var(--t-blue);
+    border-color: var(--t-blue);
+    color: white;
+}
+
+.tandora-ui .staff-pill.is-primary:hover {
+    background: var(--t-blue-dark);
+    border-color: var(--t-blue-dark);
+}
+
 .release-more summary:hover {
     background: var(--t-canvas);
     color: var(--t-blue-dark);
