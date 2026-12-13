@@ -49,7 +49,7 @@
                 {% if changelog.featured_image %}
                 <img class="widget-release-cover" src="{{ changelog.featured_image.url }}" alt="" loading="lazy">
                 {% endif %}
-                <div class="widget-release-content">{{ changelog.content|safe }}</div>
+                <div class="widget-release-content">{{ changelog.content|rich_text_html }}</div>
             {% endif %}
         </article>
         {% empty %}

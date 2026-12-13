@@ -1,5 +1,5 @@
 {% extends "public_v3/base.html" %}
-{% load static %}
+{% load static frontend_tags %}
 {% load humanize %}
 {% block banner %}{% endblock %}
 {% block content %}
@@ -18,8 +18,8 @@
     <img src="{{ changelog.featured_image.url }}" class="public-release-cover" alt="">
     {% endif %}
     <div class="release-prose">
-        {{ changelog.content|safe }}
-        {{ changelog_settings.auto_append_content|safe }}
+        {{ changelog.content|rich_text_html }}
+        {{ changelog_settings.auto_append_content|rich_text_html }}
     </div>
     <div class="public-release-return">
         <a class="public-pill" href="{% url 'frontend-public-index' company=company_name|slugify changelog_terminology=terminology|slugify %}">← All updates</a>

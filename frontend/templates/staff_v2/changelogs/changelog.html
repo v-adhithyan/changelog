@@ -24,7 +24,7 @@
                     <p>{{ changelog.created_at|date:"M j, Y" }} · {{ changelog.view_count }} view{{ changelog.view_count|pluralize }}</p>
                     {% include 'shared/category_label.html' with category=changelog.category only %}
                 </header>
-                {{ changelog.content|safe }}
+                {{ changelog.content|rich_text_html }}
             </div>
         </article>
     </div>

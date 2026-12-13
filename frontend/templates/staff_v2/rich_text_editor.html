@@ -1,0 +1,42 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'staff/rich-text.css' %}">
+<template id="rich-text-template" data-upload-url="{% url 'v1-inline-image' %}">
+    <div class="rich-text-editor">
+        <div class="rich-text-toolbar" role="group" aria-label="Text formatting">
+            <select aria-label="Paragraph style" data-command="formatBlock">
+                <option value="p">Paragraph</option>
+                <option value="h2">Heading</option>
+                <option value="h3">Subheading</option>
+                <option value="blockquote">Quote</option>
+                <option value="pre">Code block</option>
+            </select>
+            <button type="button" data-command="bold" aria-pressed="false"><b>Bold</b></button>
+            <button type="button" data-command="italic" aria-pressed="false"><i>Italic</i></button>
+            <button type="button" data-command="insertUnorderedList" aria-pressed="false">Bullets</button>
+            <button type="button" data-command="insertOrderedList" aria-pressed="false">Numbered list</button>
+            <button type="button" data-action="code">Inline code</button>
+            <button type="button" data-action="link">Link</button>
+            <button type="button" data-action="image">Image</button>
+            <button type="button" data-command="undo">Undo</button>
+            <button type="button" data-command="redo">Redo</button>
+        </div>
+        <div class="rich-text-surface" contenteditable="true" role="textbox" aria-multiline="true"></div>
+        <p class="rich-text-status" role="status"></p>
+        <dialog class="rich-text-dialog" aria-label="Insert into update">
+            <div data-fields="link">
+                <label>Link text <input type="text" data-input="link_text"></label>
+                <label>Link address <input type="text" data-input="link_url" inputmode="url"></label>
+            </div>
+            <div data-fields="image" hidden>
+                <label>Image file <input type="file" data-input="image_file" accept="image/*"></label>
+                <label>Image description <input type="text" data-input="image_alt"></label>
+            </div>
+            <p class="rich-text-dialog-status" role="status"></p>
+            <div class="rich-text-dialog-actions">
+                <button type="button" data-dialog="cancel">Cancel</button>
+                <button type="button" data-dialog="insert">Insert</button>
+            </div>
+        </dialog>
+    </div>
+</template>
+<script defer src="{% static 'staff/rich-text.js' %}"></script>

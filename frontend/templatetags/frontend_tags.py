@@ -4,10 +4,18 @@ from random import choice
 
 from django import template
 from django.template.defaultfilters import stringfilter
+from django.utils.safestring import mark_safe
+
+from v1.core.rich_text import sanitize_rich_text
 
 from frontend.views.integrations import INTEGRATION_FRONTEND_META_DICT
 
 register = template.Library()
+
+@register.filter
+def rich_text_html(value):
+    return mark_safe(sanitize_rich_text(value))
+
 
 class HTML2Text(HTMLParser):
     text = ""

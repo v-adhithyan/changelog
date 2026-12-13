@@ -70,47 +70,6 @@
 <script src="https://tandora-changelog.s3.amazonaws.com/static/js/codemirror-css.js"></script>
 <script src="https://tandora-changelog.s3.amazonaws.com/static/js/codemirror-js.js"></script>
 <script src="https://tandora-changelog.s3.amazonaws.com/static/js/codemirror-html-mixed.js"></script>
-<script src="https://cdn.tiny.cloud/1/5go3l67jw81vbd2io38hy95ya2zlyg7fnyjp2mjhnw41zudn/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
-<script>
-let javascriptTextarea = document.getElementById("id_javascript");
-let cssTextarea = document.getElementById("id_css");
-let tweetContentTextarea = document.getElementById("id_tweet_content");
-  /*let javascriptTextarea = document.getElementById("id_javascript");
-  if(javascriptTextarea) {
-    var editor = CodeMirror.fromTextArea(javascriptTextarea, {
-      lineNumbers: true, mode: {"name": "javascript"}
-    });
-  }
-  let cssTextarea = document.getElementById("id_css");
-  if(cssTextarea) {
-    var editor = CodeMirror.fromTextArea(cssTextarea, {
-      lineNumbers: true, mode: {"name": "css"}
-    });
-  }*/
-</script>
-<script>
-    if(typeof tinymce !== 'undefined' && !cssTextarea && !javascriptTextarea && !tweetContentTextarea) {
-        tinymce.init({
-        selector: 'textarea[name=content], textarea[name=auto_append_content]',
-        height: 300,
-        menubar: true,
-        plugins: [
-            'advlist autolink lists link image imagetools charmap print preview anchor textcolor',
-            'searchreplace visualblocks code fullscreen',
-            'insertdatetime media table paste code help wordcount'
-        ],
-        toolbar: 'undo redo | formatselect | bold italic forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | image | help',
-        content_css: [
-            '//fonts.googleapis.com/css?family=Lato:300,300i,400,400i',
-            '//www.tiny.cloud/css/codepen.min.css'
-        ],
-        imagetools_cors_hosts: ['app.tandora.co', 'localhost:8000'],
-        images_upload_url: '/api/v1/inline-image/',
-        automatic_uploads: true,
-        paste_data_images: true
-        });
-    }
-</script>
 <script src="https://tandora-changelog.s3.amazonaws.com/static/js/modal.min.js"></script>
 <script>
 function performDelete(url, name) {

@@ -29,6 +29,9 @@
                         {% if is_multipart_form %}enctype="multipart/form-data"{% endif %}>
                         {% csrf_token %}
                         {{ form|crispy }}
+                        {% if form.content.field.widget.is_rich_text or form.auto_append_content.field.widget.is_rich_text %}
+                        {% include 'staff_v2/rich_text_editor.html' %}
+                        {% endif %}
                         <div class="theme-button">
                             <button type="submit" class="submit-btn">{% if action_name|lower == 'create' %}Create {{ model_name|lower }}{% else %}Save changes{% endif %}</button>
                             <button type="reset" class="submit-btn reset-btn">Reset fields</button>
