@@ -47,8 +47,16 @@ class CategoryList(TandoraListViewMixin):
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
         context['title'] = 'Manage Categories'
+        context['category_query'] = self.search_query
         return context
+
+    @property
+    def search_query(self):
+        return self.request.GET.get('q', '').strip()
 
     def get_queryset(self):
         company_id = self.request.session['company-id']
-        return Category.objects.filter(company__id=company_id, deleted=False)
+        categories = Category.objects.filter(company_id=company_id, deleted=False)
+        if self.search_query:
+            categories = categories.filter(name__icontains=self.search_query)
+        return categories

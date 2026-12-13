@@ -59,6 +59,13 @@
   </form>
   <a class="primary-button" href="{% url 'frontend-create-changelog' %}"><span aria-hidden="true">＋</span> New update</a>
   {% else %}
+  {% if request.resolver_match.url_name == 'frontend-view-categories' %}
+  <form class="workspace-search" method="get" action="{% url 'frontend-view-categories' %}" role="search" aria-label="Category search">
+    <label class="sr-only" for="category-search">Search categories</label>
+    <input type="search" id="category-search" name="q" value="{{ category_query }}" placeholder="Search categories">
+    <button type="submit">Search</button>
+  </form>
+  {% endif %}
   <a href="{% url 'frontend-profile-form' %}" class="workspace-avatar" aria-label="My profile">{{ request.user.name|first|upper|default:'T' }}</a>
   {% endif %}
 </header>

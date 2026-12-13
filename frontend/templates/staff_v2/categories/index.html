@@ -4,6 +4,9 @@
 {% block list_summary %}Organize release notes with labels and colors.{% endblock %}
 {% block list_action %}<a href="{% url 'frontend-create-category' %}" class="primary-button">＋ Add category</a>{% endblock %}
 {% block list_rows %}
+{% if category_query %}
+<p class="update-count">Results for “{{ category_query }}” · <a href="{% url 'frontend-view-categories' %}">Clear search</a></p>
+{% endif %}
 {% for category in object_list %}
 <article class="release-row">
     <div class="release-row-body">
@@ -17,6 +20,6 @@
     </details>
 </article>
 {% empty %}
-<p class="update-count">No categories yet.</p>
+<p class="update-count">{% if category_query %}No matching categories.{% else %}No categories yet.{% endif %}</p>
 {% endfor %}
 {% endblock %}
