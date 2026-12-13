@@ -1,5 +1,6 @@
 import re
 from html.parser import HTMLParser
+from random import choice
 
 from django import template
 from django.template.defaultfilters import stringfilter
@@ -13,6 +14,30 @@ class HTML2Text(HTMLParser):
 
     def handle_data(self, data):
         self.text += data
+
+
+AUTH_ARTWORK = (
+    {
+        'image': 'branding/auth/drum.webp',
+        'title': 'Share what’s new.',
+        'description': 'Publish product updates on a page your customers can follow.',
+    },
+    {
+        'image': 'branding/auth/notes.webp',
+        'title': 'Keep your releases in one place.',
+        'description': 'Give customers a changelog for new features, improvements, and fixes.',
+    },
+    {
+        'image': 'branding/auth/bell.webp',
+        'title': 'Keep customers in the loop.',
+        'description': 'Show your latest product updates right inside your app.',
+    },
+)
+
+
+@register.simple_tag
+def auth_artwork():
+    return choice(AUTH_ARTWORK)
 
 
 @register.simple_tag(takes_context=True)

@@ -13,6 +13,7 @@ urlpatterns = [
     path('', RedirectView.as_view(url='staff/manage/links'), name="frontend-index"),
     re_path(r'^login', auth.login, name="frontend-login"),
     re_path(r'^logout', auth.logout, name="frontend-logout"),
+    path('signup/name-availability', auth.signup_name_availability, name='frontend-signup-name-availability'),
     re_path(r'^signup', auth.signup, name="frontend-signup"),
     re_path(r'^affiliate-signup', auth.affiliate_signup, name="frontend-affiliate-signup"),
     re_path(r'^forgot-password', auth.forgot_password_form, name="frontend-forgot-password"),

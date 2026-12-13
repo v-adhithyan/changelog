@@ -1,9 +1,7 @@
-{% extends "staff_v2/base.html" %}
+{% extends "staff_v2/auth_layout.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
-{% block content %}
-<div class="main-wrapper">
-    {% include 'staff_v2/menu_prelogin.html' %}
+{% block auth_content %}
     <main id="main-content" class="section-wrapper signin-page auth-page">
         <div class="container">
             <div class="signin-form">
@@ -13,32 +11,14 @@
                         {% csrf_token %}
                         {{ form|crispy }}
                         <div class="theme-button">
-                            <button type="submit" class="submit-btn">Submit</button>
+                            <button type="submit" class="submit-btn">{% if request.resolver_match.url_name == 'frontend-forgot-password' %}Send reset link{% else %}Submit{% endif %}</button>
                         </div>
                     </form>
+                    <p class="auth-form-footer"><a href="{% url 'frontend-login' %}">Back to sign in</a></p>
                 </div>
             </div>
         </div>
     </main>
-</div>
-<script>
-        let apiKey = document.getElementById('id_api_key');
-        let extraActions = document.getElementById('extra_actions');
-        if(apiKey && window.location.href.indexOf('/staff/manage/integrations') > 0) {
-            function copyApiKey() {
-                apiKey.select()
-                apiKey.setSelectionRange(0, 99999);
-                document.execCommand("copy");
-                showToast('success', 'Api key is copied to clipboard', '');
-            }
-            let copyApiKeyButton = document.createElement('button');
-            copyApiKeyButton.classList.add('btn');
-            copyApiKeyButton.classList.add('btn-dark');
-            copyApiKeyButton.innerHTML = '<i class="far fa-copy"></i>&nbsp;&nbsp;Copy Api key';
-            copyApiKeyButton.onclick = copyApiKey;
-            extraActions.appendChild(copyApiKeyButton);
-        }
-</script>
 <script>
         // Logo validation error is not shown; On inspecting, it's display was set to none;
         // In order to ensure, we do not miss out any validation errors, getting all error messages

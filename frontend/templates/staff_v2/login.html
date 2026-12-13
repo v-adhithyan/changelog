@@ -1,9 +1,7 @@
-{% extends "staff_v2/base.html" %}
+{% extends "staff_v2/auth_layout.html" %}
 {% load crispy_forms_tags %}
 {% load static %}
-{% block content %}
-<div class="main-wrapper">
-    {% include 'staff_v2/menu_prelogin.html' %}
+{% block auth_content %}
     {% if messages %}
     {% for message in messages %}
     <div class="alert {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}"
@@ -17,7 +15,7 @@
         <div class="container">
             <div class="signin-form">
                 <div class="account-content">
-                    <div class="form-heading"><h1>Sign in to Tandora</h1></div>
+                    <div class="form-heading"><h1>Sign In</h1></div>
                     <form method="post" class="form" id="login_form" action="/login">
                        {% csrf_token %}
                         {{ form|crispy }}
@@ -25,7 +23,7 @@
                             <a class="forgot-pass" href="/forgot-password">Forgot password?</a>
                         </div>
                         <div class="theme-button">
-                            <button type="submit" class="submit-btn">Sign in <span aria-hidden="true">→</span></button>
+                            <button type="submit" class="submit-btn">Sign In</button>
                         </div>
                     </form>
                     <p class="auth-form-footer">New to Tandora? <a href="/signup">Create an account</a></p>
@@ -33,5 +31,4 @@
             </div>
         </div>
     </main>
-</div>
 {% endblock %}

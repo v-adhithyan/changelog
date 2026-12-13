@@ -1,17 +1,29 @@
-{% extends "staff_v2/base.html" %}
+{% extends "staff_v2/auth_layout.html" %}
 {% load crispy_forms_tags %}
 {% load static %}
-{% block content %}
-<div class="main-wrapper">
-    {% include 'staff_v2/menu_prelogin.html' %}
+{% block auth_content %}
     <main id="main-content" class="section-wrapper signin-page auth-page">
         <div class="container">
             <div class="signin-form">
                 <div class="account-content">
-                    <div class="form-heading"><h1>{{ title }}</h1></div>
-                    <form method="POST" class="form" action="{{ action }}">
+                    <div class="form-heading">
+                        {% if request.resolver_match.url_name == 'frontend-signup' %}
+                        <h1 class="auth-signup-heading" aria-label="Claim your free updates page">Claim your free <span class="auth-claim-detail"><span class="auth-term" aria-hidden="true">updates</span> page</span></h1>
+                        {% else %}
+                        <h1>{{ title }}</h1>
+                        {% endif %}
+                    </div>
+                    <form method="POST" class="form" action="{{ action }}"{% if request.resolver_match.url_name == 'frontend-signup' %} data-name-check="{% url 'frontend-signup-name-availability' %}"{% endif %}>
                         {% csrf_token %}
                         {{ form|crispy }}
+                        {% if request.resolver_match.url_name == 'frontend-signup' %}
+                        <span class="widget-tooltip signup-name-tooltip" hidden>
+                            <button type="button" class="widget-tooltip-trigger" aria-label="About your page name" aria-describedby="signup-name-help">?</button>
+                            <span id="signup-name-help" class="widget-tooltip-text" role="tooltip">Your free page will use this name in its web address.</span>
+                        </span>
+                        <p class="signup-name-status" id="signup-name-status" role="status"></p>
+                        <script src="{% static 'staff/signup-name.js' %}?v=2" defer></script>
+                        {% endif %}
                         <div class="theme-button">
                             <button type="submit" class="submit-btn">Create account</button>
                         </div>
@@ -22,5 +34,4 @@
             </div>
         </div>
     </main>
-</div>
 {% endblock %}

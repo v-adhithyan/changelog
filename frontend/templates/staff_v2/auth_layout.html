@@ -1,0 +1,25 @@
+{% extends "staff_v2/base.html" %}
+{% load static frontend_tags %}
+
+{% block content %}
+{% auth_artwork as artwork %}
+<div class="auth-layout">
+    <div class="auth-content">
+        {% include 'staff_v2/menu_prelogin.html' %}
+        {% block auth_content %}{% endblock %}
+    </div>
+    <aside class="auth-art-panel">
+        <div class="auth-art-brand">
+            <img src="{% static 'branding/tandora-mark.png' %}" alt="" width="32" height="32">
+            Tandora
+        </div>
+        <div class="auth-art-feature">
+            <img class="auth-art-illustration" src="{% static artwork.image %}" alt="" width="680" height="680">
+            <div class="auth-art-copy">
+                <h2>{{ artwork.title }}</h2>
+                <p>{{ artwork.description }}</p>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}

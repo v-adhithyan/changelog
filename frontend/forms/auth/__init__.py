@@ -7,8 +7,7 @@ from django.db import transaction
 from django.utils.translation import gettext as _
 
 from frontend.constants import (PASSWORD_DOES_NOT_MATCH, EMAIL_EXISTS_ERROR, WEBSITE_EXISTS_ERROR,
-                                INVALID_REFERRAL_CODE,
-                                LINK_EXISTS_ERROR)
+                                INVALID_REFERRAL_CODE)
 from v1.accounts.constants import MAX_EMAIL_LENGTH, PASSWORD_INCORRECT_ERROR, EMAIL_NOT_FOUND_ERROR, \
     MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH, INACTIVE_USER_ERROR
 from v1.accounts.models import User, Company, ForgotPassword, Affiliate, Referral
@@ -76,10 +75,22 @@ class StaffNewUserForm(BasicUserForm):
         return User.objects.create(**data)
 
 
+class SignupPageNameField(forms.CharField):
+    def clean(self, value):
+        name = super().clean(value)
+        form_no_symbols_validator(name)
+        form_black_listed_company_name_validator(name)
+
+        if Company.objects.filter(company_name__iexact=name).exists():
+            raise forms.ValidationError('This name is already taken.', code='taken')
+
+        return name
+
+
 class CompanySignupForm(BasicUserForm):
     # website = forms.URLField(max_length=200, required=True)
     use_case = forms.CharField(widget=forms.HiddenInput, initial='c', required=False)
-    company_name = forms.CharField(max_length=50, label='byol.ink/')
+    company_name = SignupPageNameField(max_length=50, label='Your name or company name')
 
     # referral_code = forms.CharField(max_length=50, required=False, label=REFERRAL_CODE)
     # changelog_terminology = forms.CharField(max_length=50, initial='', required=False)
@@ -92,16 +103,6 @@ class CompanySignupForm(BasicUserForm):
         except Company.DoesNotExist:
             pass
         return website
-
-    def clean_company_name(self):
-        company_name = self.data.get('company_name')
-        form_no_symbols_validator(company_name)
-        form_black_listed_company_name_validator(company_name)
-
-        if Company.objects.filter(company_name__iexact=company_name).exists():
-            raise forms.ValidationError(LINK_EXISTS_ERROR)
-
-        return company_name
 
     def clean_referral_code(self):
         referral_code = self.cleaned_data.get('referral_code')

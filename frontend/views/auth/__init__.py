@@ -1,8 +1,11 @@
 from django.contrib import messages
+from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET
 from rest_framework.decorators import api_view, authentication_classes
 from rest_framework.response import Response
 
@@ -48,7 +51,7 @@ def login(request):
 
     set_redirect_in_session(request, redirect_to)
 
-    return render(request, 'staff_v2/login.html', {'form': form, 'page_title': 'Login to access Tandora Changelog'})
+    return render(request, 'staff_v2/login.html', {'form': form, 'page_title': 'Sign In | Tandora'})
 
 
 @is_authenticated
@@ -61,6 +64,17 @@ def logout(request):
     clear_request_session(request)
 
     return render(request, 'logout.html')
+
+
+@never_cache
+@require_GET
+def signup_name_availability(request):
+    try:
+        CompanySignupForm.base_fields['company_name'].clean(request.GET.get('name'))
+    except ValidationError as error:
+        return JsonResponse({'available': False, 'message': error.messages[0]})
+
+    return JsonResponse({'available': True, 'message': 'This name is available.'})
 
 
 def signup(request):
@@ -84,8 +98,8 @@ def signup(request):
 
     return render(request, 'staff_v2/signup.html', {
         'form': form,
-        'page_title': 'Claim your free Bio Link | Tandora Links',
-        'title': 'Claim your free Bio Link'
+        'page_title': 'Claim your free updates page | Tandora',
+        'title': 'Claim your free updates page'
     })
 
 
@@ -139,7 +153,7 @@ def razorpay_webhook(request):
 def forgot_password_form(request):
     return TandoraForm(ForgotPassword, ForgotPasswordForm, 'create', 'staff_v2/form.html',
                        "/login") \
-        .get_form(request, success_message=PASSWORD_RESET_INITIATED, title="Reset your Password")
+        .get_form(request, success_message=PASSWORD_RESET_INITIATED, title="Forgot password?")
 
 
 @transaction.atomic

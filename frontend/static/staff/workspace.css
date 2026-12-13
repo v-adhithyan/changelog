@@ -1175,3 +1175,162 @@ body.tandora-ui {
 .staff-locked-field:not(.tooltip-dismissed):focus-within .staff-locked-tooltip {
   visibility: visible;
 }
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    min-height: 100vh;
+    background: #fff;
+}
+
+.auth-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.tandora-ui .auth-content .auth-nav {
+    width: 100%;
+    margin: 0;
+    padding-inline: clamp(18px, 4vw, 52px);
+}
+
+.tandora-ui .auth-content .auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+    margin: 0;
+    padding: 40px 24px;
+    background: #fff;
+}
+
+.tandora-ui .auth-content .auth-page > .container {
+    width: min(100%, 400px);
+    padding: 0;
+}
+
+.tandora-ui .auth-content .signin-form {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.auth-content .form-heading h1 {
+    margin: 0 0 22px;
+    color: var(--t-ink);
+    font-size: clamp(25px, 3vw, 32px);
+    line-height: 1.2;
+}
+
+.tandora-ui .auth-content .theme-button .submit-btn {
+    min-height: 44px;
+    border-radius: 8px;
+}
+
+.tandora-ui .auth-content .password-control input {
+    padding-inline-end: 64px !important;
+}
+
+.auth-art-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    padding: clamp(20px, 3vw, 48px);
+    border-inline-start: 1px solid #cedaff;
+    background: #dce5ff;
+    color: var(--t-ink);
+}
+
+.auth-art-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+}
+
+.auth-art-feature {
+    margin-block: auto;
+}
+
+.auth-art-illustration {
+    display: block;
+    width: min(100%, 280px);
+    margin: 0 auto 16px;
+    height: auto;
+    mix-blend-mode: multiply;
+    mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+}
+
+.auth-art-copy h2 {
+    margin: 0 0 8px;
+    color: var(--t-ink);
+    font-size: clamp(18px, 1.8vw, 26px);
+    line-height: 1.15;
+    letter-spacing: -.025em;
+}
+
+.auth-art-copy p {
+    margin: 0;
+    color: #43526d;
+}
+
+.auth-term {
+    color: var(--t-blue-dark);
+}
+
+@media (min-width: 768px) {
+    .tandora-ui .auth-content .auth-nav { display: none; }
+}
+
+@media (max-width: 767px) {
+    .auth-layout { grid-template-columns: minmax(0, 1fr); }
+    .auth-art-panel { display: none; }
+}
+
+.auth-content .auth-claim-detail {
+    display: inline-block;
+}
+
+.tandora-ui .auth-page .form-heading .auth-signup-heading {
+    font-size: clamp(22px, 2.25vw, 27px);
+    text-align: center;
+}
+
+.tandora-ui .auth-page:has([data-name-check]) > .container {
+    width: min(100%, 520px);
+    max-width: none;
+}
+
+.auth-page [data-name-check],
+.auth-page [data-name-check] + .auth-form-footer {
+    max-width: 400px;
+    margin-inline: auto;
+}
+
+.signup-name-tooltip {
+    margin-inline-start: 6px;
+    vertical-align: middle;
+}
+
+.signup-name-status {
+    color: var(--t-muted);
+    font-size: 12px;
+    margin: -8px 0 12px;
+}
+
+.signup-name-status:empty {
+    display: none;
+}
+
+.signup-name-status[data-available="true"] {
+    color: #176442;
+}
+
+.signup-name-status[data-available="false"] {
+    color: #a62d49;
+}
