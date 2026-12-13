@@ -1,6 +1,16 @@
 {% extends "staff_v2/base.html" %}
 {% load crispy_forms_tags %}
 {% load static frontend_tags %}
+{% block page_assets %}
+{% if form.content.field.widget.is_rich_text or form.auto_append_content.field.widget.is_rich_text %}
+<link rel="stylesheet" href="{% static 'staff/rich-text.css' %}?v=2">
+<script defer src="{% static 'staff/rich-text.js' %}?v=2"></script>
+<noscript><style>
+    textarea[data-rich-text] { display: block; }
+    .rich-text-editor { display: none; }
+</style></noscript>
+{% endif %}
+{% endblock %}
 {% block content %}
 {% staff_location as location %}
 <div class="main-wrapper">
@@ -29,9 +39,6 @@
                         {% if is_multipart_form %}enctype="multipart/form-data"{% endif %}>
                         {% csrf_token %}
                         {{ form|crispy }}
-                        {% if form.content.field.widget.is_rich_text or form.auto_append_content.field.widget.is_rich_text %}
-                        {% include 'staff_v2/rich_text_editor.html' %}
-                        {% endif %}
                         <div class="theme-button">
                             <button type="submit" class="submit-btn">{% if action_name|lower == 'create' %}Create {{ model_name|lower }}{% else %}Save changes{% endif %}</button>
                             <button type="reset" class="submit-btn reset-btn">Reset fields</button>

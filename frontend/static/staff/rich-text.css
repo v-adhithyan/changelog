@@ -1,3 +1,7 @@
+textarea[data-rich-text] {
+    display: none;
+}
+
 .rich-text-editor {
     border: 1px solid var(--t-line);
     border-radius: var(--t-radius);

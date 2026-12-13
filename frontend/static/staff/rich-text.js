@@ -1,9 +1,6 @@
 (function () {
-  const template = document.getElementById('rich-text-template');
-  if (!template) return;
-
   document.querySelectorAll('textarea[data-rich-text]').forEach(function (field) {
-    const editor = template.content.firstElementChild.cloneNode(true);
+    const editor = field.nextElementSibling;
     const surface = editor.querySelector('.rich-text-surface');
     const toolbar = editor.querySelector('.rich-text-toolbar');
     const status = editor.querySelector('.rich-text-status');
@@ -30,12 +27,6 @@
     if (required) surface.setAttribute('aria-required', 'true');
     const descriptions = [field.getAttribute('aria-describedby'), status.id].filter(Boolean);
     surface.setAttribute('aria-describedby', descriptions.join(' '));
-
-    // Django renders the initial value through the rich-text sanitizer.
-    surface.innerHTML = field.value;
-    field.after(editor);
-    field.required = false;
-    field.hidden = true;
 
     function sync() {
       field.value = surface.innerHTML;
@@ -169,7 +160,7 @@
       insertButton.disabled = true;
       dialogStatus.textContent = 'Uploading image…';
       try {
-        const response = await fetch(template.dataset.uploadUrl, {
+        const response = await fetch(editor.dataset.uploadUrl, {
           method: 'POST',
           body: data,
           headers: { 'X-CSRFToken': field.form.elements.csrfmiddlewaretoken.value },
@@ -213,5 +204,8 @@
         sync();
       }, 0);
     });
+
+    field.required = false;
+    surface.contentEditable = 'true';
   });
 })();

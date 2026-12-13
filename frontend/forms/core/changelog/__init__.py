@@ -9,6 +9,7 @@ from v1.core.rich_text import sanitize_rich_text
 
 
 class RichTextWidget(forms.Textarea):
+    template_name = "staff_v2/rich_text_editor.html"
     is_rich_text = True
 
     def __init__(self):
