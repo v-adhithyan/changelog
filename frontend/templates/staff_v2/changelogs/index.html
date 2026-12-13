@@ -4,10 +4,9 @@
 {% include 'staff_v2/menu_postlogin.html' with updates_toolbar=True %}
 <main id="main-content" class="section-wrapper updates-page">
     <div class="container">
-        <header class="update-list-heading">
-            <h1>Updates</h1>
+        <div class="update-list-heading">
             <a href="{% public_page_url %}" target="_blank" rel="noopener">Public changelog ↗</a>
-        </header>
+        </div>
         <form method="get" class="update-filters" aria-label="Filter updates">
             {% if update_query %}<input type="hidden" name="q" value="{{ update_query }}">{% endif %}
             <label class="sr-only" for="update-status">Status</label>

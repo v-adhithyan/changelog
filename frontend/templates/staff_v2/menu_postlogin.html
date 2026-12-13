@@ -45,9 +45,7 @@
 </aside>
 {% if not hide_workspace_topbar %}
 <header class="workspace-topbar">
-  <div class="workspace-location">
-    <span>{{ location.group }}</span><span aria-hidden="true">/</span><strong>{{ location.name }}</strong>
-  </div>
+  {% include 'staff_v2/page_heading.html' with section=location.group heading=location.name only %}
   {% if updates_toolbar %}
   <form class="workspace-search" method="get" action="{% url 'frontend-staff-index' %}" role="search">
     <label class="sr-only" for="workspace-search">Search updates</label>

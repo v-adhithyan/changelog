@@ -3,10 +3,8 @@
 {% include 'staff_v2/menu_postlogin.html' with hide_workspace_topbar=True %}
 <main id="main-content" class="section-wrapper staff-editor">
     <header class="editor-heading">
-        <div class="editor-location">
-            <a href="{% url 'frontend-view-integrations' %}">← Integrations</a>
-            <h1>{{ title }}</h1>
-        </div>
+        {% url 'frontend-view-integrations' as integrations_url %}
+        {% include 'staff_v2/page_heading.html' with section='Integrations' heading=title parent_url=integrations_url only %}
     </header>
     <div class="container editor-document">
         <div class="update-preview"><div class="preview-content">{{ embed|safe }}</div></div>

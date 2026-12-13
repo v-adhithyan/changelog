@@ -7,14 +7,11 @@
     {% include 'staff_v2/menu_postlogin.html' with hide_workspace_topbar=True %}
     <main id="main-content" class="section-wrapper signin-page staff-editor">
         <header class="editor-heading">
-            <div class="editor-location">
-                {% if location.parent_url %}
-                <a href="{{ location.parent_url }}">← {{ location.name }}</a>
-                {% else %}
-                <span>{{ location.group }}</span>
-                {% endif %}
-                <h1>{{ title|default:location.name }}</h1>
-            </div>
+            {% if location.parent_url %}
+                {% include 'staff_v2/page_heading.html' with section=location.name heading=title|default:location.name parent_url=location.parent_url only %}
+            {% else %}
+                {% include 'staff_v2/page_heading.html' with section=location.group heading=title|default:location.name only %}
+            {% endif %}
             {% if form %}
             <div class="editor-actions">
                 <button type="reset" form="staff-editor-form" class="submit-btn reset-btn">Reset fields</button>

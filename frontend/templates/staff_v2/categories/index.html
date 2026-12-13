@@ -1,6 +1,5 @@
 {% extends "staff_v2/management_list.html" %}
 {% load static %}
-{% block list_heading %}Categories{% endblock %}
 {% block list_summary %}Organize release notes with labels and colors.{% endblock %}
 {% block list_action %}<a href="{% url 'frontend-create-category' %}" class="primary-button">＋ Add category</a>{% endblock %}
 {% block list_rows %}

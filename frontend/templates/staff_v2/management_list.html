@@ -4,13 +4,10 @@
     {% include 'staff_v2/menu_postlogin.html' %}
     <main id="main-content" class="section-wrapper updates-page">
         <div class="container">
-            <header class="update-list-heading">
-                <div>
-                    <h1>{% block list_heading %}{% endblock %}</h1>
-                    <p class="management-summary">{% block list_summary %}{% endblock %}</p>
-                </div>
+            <div class="update-list-heading">
+                <p class="management-summary">{% block list_summary %}{% endblock %}</p>
                 {% block list_action %}{% endblock %}
-            </header>
+            </div>
             {% block list_rows %}{% endblock %}
         </div>
     </main>

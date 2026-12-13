@@ -3,10 +3,8 @@
 {% include 'staff_v2/menu_postlogin.html' with hide_workspace_topbar=True %}
 <main id="main-content" class="section-wrapper staff-editor release-preview-page">
     <header class="editor-heading">
-        <div class="editor-location">
-            <a href="{% url 'frontend-staff-index' %}">← Updates</a>
-            <span>Preview</span>
-        </div>
+        {% url 'frontend-staff-index' as updates_url %}
+        {% include 'staff_v2/page_heading.html' with section='Updates' heading='Preview' parent_url=updates_url only %}
         <a href="{% url 'frontend-edit-changelog' changelog.id %}" class="primary-button">Edit update</a>
     </header>
     {% if changelog.featured_image %}
@@ -16,7 +14,7 @@
         <article class="update-preview">
             <div class="preview-content">
                 <header class="preview-document-heading">
-                    <h1>{{ changelog.title }}</h1>
+                    <h2>{{ changelog.title }}</h2>
                     <p>{{ changelog.created_at|date:"M j, Y" }} · {{ changelog.view_count }} view{{ changelog.view_count|pluralize }}</p>
                     {% include 'shared/category_label.html' with category=changelog.category only %}
                 </header>
