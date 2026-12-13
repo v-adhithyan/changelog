@@ -859,3 +859,41 @@ body.tandora-ui {
         transform: rotate(180deg);
     }
 }
+
+/* Tandora branding for the staff navigation rail. */
+.tandora-ui .workspace-nav {
+    --nav-wash: #f2f5ff;
+    --nav-hover: #e5ecff;
+    background: var(--nav-wash);
+    border-color: #dce5fa;
+}
+
+.tandora-ui .workspace-nav .nav-group > summary {
+    color: var(--t-blue-dark);
+}
+
+.tandora-ui .workspace-nav .nav-group-links > a,
+.tandora-ui .workspace-nav .workspace-nav-bottom .signout {
+    color: var(--t-ink);
+    font-weight: 500;
+}
+
+.tandora-ui .workspace-nav .nav-group > summary:hover,
+.tandora-ui .workspace-nav .nav-group-links > a:hover {
+    background: var(--nav-hover);
+}
+
+.tandora-ui .workspace-nav .nav-group-links > a.active {
+    background: var(--t-blue);
+    color: white;
+}
+
+.tandora-ui .workspace-nav :is(.desktop-nav-toggle, .mobile-nav-toggle) {
+    background: var(--t-surface);
+    border-color: #ccd9f8;
+    color: var(--t-blue-dark);
+}
+
+.tandora-ui .workspace-nav :is(.desktop-nav-toggle, .mobile-nav-toggle):hover {
+    background: var(--nav-hover);
+}
