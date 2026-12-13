@@ -493,6 +493,19 @@ body.tandora-ui {
     text-decoration: underline;
 }
 
+.release-excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    max-width: 70ch;
+    margin: 0 0 10px;
+    color: #425068;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
 .release-category,
 .release-meta {
     display: flex;
@@ -1108,4 +1121,57 @@ body.tandora-ui {
 .widget-tooltip:hover .widget-tooltip-text,
 .widget-tooltip:focus-within .widget-tooltip-text {
     opacity: 1;
+}
+
+.tandora-ui #staff-editor-form :is(input, select, textarea):disabled {
+  background-color: #eef1f6 !important;
+  border-color: #b3becf !important;
+  color: #425068 !important;
+  cursor: not-allowed;
+  opacity: 1;
+  -webkit-text-fill-color: #425068;
+}
+
+.staff-locked-field {
+  position: relative;
+}
+
+.tandora-ui .staff-locked-trigger {
+  display: inline-block;
+  margin: 0 0 6px 8px;
+  padding: 2px 7px;
+  border: 1px solid #b3becf;
+  border-radius: 4px;
+  background: #eef1f6;
+  color: #354156;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: baseline;
+  cursor: help;
+}
+
+.staff-locked-trigger:focus-visible {
+  outline: 2px solid var(--t-blue);
+  outline-offset: 2px;
+}
+
+.staff-locked-tooltip {
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 0;
+  bottom: 100%;
+  max-width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #172033;
+  color: #fff;
+  font-size: 12px;
+  visibility: hidden;
+}
+
+.staff-locked-field:not(.tooltip-dismissed):hover .staff-locked-tooltip,
+.staff-locked-field:not(.tooltip-dismissed):focus-within .staff-locked-tooltip {
+  visibility: visible;
 }

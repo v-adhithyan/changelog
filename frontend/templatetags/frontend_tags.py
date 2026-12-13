@@ -93,7 +93,6 @@ _STAFF_SECTIONS = {
 _STAFF_DETAIL_DESCRIPTIONS = {
     'frontend-create-changelog': 'Write a release note and choose whether to publish it or keep it as a draft.',
     'frontend-edit-changelog': 'Revise this update, change its category, or adjust its publishing status.',
-    'frontend-view-changelog': 'Review the release content before sharing it with customers.',
     'frontend-create-link': 'Add a destination to your company’s public links page.',
     'frontend-edit-link': 'Change the label or destination of this public link.',
     'frontend-create-category': 'Give related updates a shared label and color.',

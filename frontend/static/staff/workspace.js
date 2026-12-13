@@ -54,6 +54,52 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 });
+document.addEventListener('DOMContentLoaded', function () {
+  var lockedControls = document.querySelectorAll(
+    '#staff-editor-form :is(input:not([type=hidden]), select, textarea):disabled'
+  );
+
+  lockedControls.forEach(function (field, index) {
+    var group = field.closest('.form-group');
+    if (!group || group.classList.contains('staff-locked-field')) return;
+
+    var label = field.labels && field.labels[0];
+    var trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'staff-locked-trigger';
+    trigger.textContent = 'Locked';
+    if (label) trigger.setAttribute('aria-label', label.textContent.replace(/\*/g, '').trim() + ' (locked)');
+
+    var tooltip = document.createElement('span');
+    tooltip.id = 'staff-locked-tooltip-' + index;
+    tooltip.className = 'staff-locked-tooltip';
+    tooltip.setAttribute('role', 'tooltip');
+    tooltip.textContent = 'Contact support for help with this field.';
+    trigger.setAttribute('aria-describedby', tooltip.id);
+    var description = field.getAttribute('aria-describedby');
+    field.setAttribute('aria-describedby', description ? description + ' ' + tooltip.id : tooltip.id);
+
+    group.classList.add('staff-locked-field');
+    if (label && group.contains(label)) label.after(trigger);
+    else group.prepend(trigger);
+    group.append(tooltip);
+
+    group.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') group.classList.add('tooltip-dismissed');
+    });
+    group.addEventListener('pointerenter', function () {
+      group.classList.remove('tooltip-dismissed');
+    });
+    trigger.addEventListener('focus', function () {
+      group.classList.remove('tooltip-dismissed');
+    });
+    trigger.addEventListener('click', function () {
+      group.classList.remove('tooltip-dismissed');
+      trigger.focus();
+    });
+  });
+});
+
 // Ask before following an existing delete route.
 document.addEventListener('click', function (event) {
   var action = event.target.closest('[data-confirm-delete]');
