@@ -9,7 +9,8 @@ class WidgetForm(forms.ModelForm):
 
     class Meta:
         model = Embed
-        fields = ['javascript', 'css', 'enabled', 'hide_banner', ]
+        fields = ['enabled', 'hide_banner', 'heading', 'compact_mode', 'css', 'javascript']
+        widgets = {'heading': forms.TextInput()}
 
     def __init__(self, *args, **kwargs):
         super(WidgetForm, self).__init__(*args, **kwargs)

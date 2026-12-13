@@ -1,4 +1,4 @@
-{% load static %}
+{% load static frontend_tags %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +8,7 @@
     <title>{{ page_title }}</title>
     <link rel="stylesheet" href="{% static 'staff/typography.css' %}">
     <link rel="stylesheet" href="{% static 'staff/design-tokens.css' %}?v=shared-description-1">
-    <link rel="stylesheet" href="{% static 'public/widget.css' %}?v=widget-2">
+    <link rel="stylesheet" href="{% static 'public/widget.css' %}?v=widget-compact-1">
     {% if company.publicpage.font %}<link rel="stylesheet" href="{{ company.publicpage.font }}">{% endif %}
     {% if widget.css %}<style>{{ widget.css|safe }}</style>{% endif %}
 </head>
@@ -24,19 +24,33 @@
             {% if banner_tagline %}<p id="banner-tag-line">{{ banner_tagline }}</p>{% endif %}
         </div>
     </header>
+    {% else %}
+    <header class="widget-heading">
+        <h1>{{ widget.heading|default:"Latest updates" }}</h1>
+    </header>
     {% endif %}
-    <main class="page widget-releases" aria-label="Product updates">
+    <main class="page widget-releases{% if widget.compact_mode %} is-compact{% endif %}" aria-label="Product updates">
         {% for changelog in changelogs %}
         <article class="article-preview">
+            {% if widget.compact_mode %}
+            <h2><a href="{% url 'frontend-view-changelog-as-public' company=company_name|slugify changelog_terminology=terminology|slugify slug=changelog.slug %}" target="_blank" rel="noopener">{{ changelog.title }}</a></h2>
+            {% else %}
             <h2>{{ changelog.title }}</h2>
+            {% endif %}
             <div class="widget-release-meta">
                 {% include 'shared/category_label.html' with category=changelog.category only %}
                 <time datetime="{{ changelog.created_at|date:'c' }}">{{ changelog.created_at|date:"M j, Y" }}</time>
             </div>
-            {% if changelog.featured_image %}
-            <img class="widget-release-cover" src="{{ changelog.featured_image.url }}" alt="" loading="lazy">
+            {% if widget.compact_mode %}
+            {% with excerpt=changelog.content|meta_description %}
+            {% if excerpt %}<p class="widget-release-excerpt">{{ excerpt|truncatechars:140 }}</p>{% endif %}
+            {% endwith %}
+            {% else %}
+                {% if changelog.featured_image %}
+                <img class="widget-release-cover" src="{{ changelog.featured_image.url }}" alt="" loading="lazy">
+                {% endif %}
+                <div class="widget-release-content">{{ changelog.content|safe }}</div>
             {% endif %}
-            <div class="widget-release-content">{{ changelog.content|safe }}</div>
         </article>
         {% empty %}
         <p class="widget-empty">No updates published yet.</p>

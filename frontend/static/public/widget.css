@@ -118,3 +118,42 @@ body {
     outline: 2px solid var(--ui-focus);
     outline-offset: 3px;
 }
+
+.widget-heading {
+    padding: 6px 0 14px;
+    border-bottom: 1px solid var(--ui-line);
+    text-align: center;
+}
+
+.widget-heading h1 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.widget-releases.is-compact .article-preview {
+    padding: 14px 0;
+}
+
+.widget-releases.is-compact h2 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.widget-releases.is-compact h2 a {
+    color: var(--ui-ink);
+    text-decoration: none;
+}
+
+.widget-releases.is-compact h2 a:hover {
+    color: var(--ui-blue-hover);
+    text-decoration: underline;
+}
+
+.widget-release-excerpt {
+    margin: 6px 0 0;
+    color: var(--ui-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
